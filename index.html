@@ -42,16 +42,16 @@ h1 span{color:var(--acc)}
 .ex .en{color:var(--mut);font-size:12px;direction:ltr;text-align:right}
 .ex .sr{display:inline-block;margin-top:4px;background:#2a1c14;color:var(--acc2);padding:2px 10px;border-radius:8px;font-size:13px;font-weight:700}
 .swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:19px;cursor:pointer}
-.num{position:absolute;top:-7px;right:-5px;background:var(--acc);color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;display:grid;place-items:center}
+.num{position:absolute;top:-7px;inset-inline-start:-5px;background:var(--acc);color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;display:grid;place-items:center}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20}
 .sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;border-top:1px solid var(--line);z-index:21;transform:translateY(105%);transition:transform .25s ease;padding-bottom:30px}
 .sheet.open{transform:none}
 .sheet-bg.open{display:block}
 .handle{width:44px;height:5px;background:var(--line);border-radius:3px;margin:10px auto}
-.close{position:sticky;top:0;float:left;margin:6px 12px;width:36px;height:36px;border-radius:50%;border:none;background:var(--card2);color:var(--txt);font-size:18px;z-index:2}
+.close{position:sticky;top:0;float:inline-end;margin:6px 12px;width:36px;height:36px;border-radius:50%;border:none;background:var(--card2);color:var(--txt);font-size:18px;z-index:2}
 .dt{padding:0 16px}
 .anim{position:relative;width:100%;aspect-ratio:3/2;border-radius:16px;overflow:hidden;background:#fff;margin-top:6px}
-.lbl{position:absolute;bottom:8px;right:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:6px;z-index:3}
+.lbl{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:2px 8px;border-radius:6px;z-index:3}
 .dt h2{margin:14px 0 0;font-size:21px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{background:var(--card2);border:1px solid var(--line);font-size:12.5px;padding:3px 10px;border-radius:999px;color:var(--mut)}
@@ -121,6 +121,16 @@ textarea{min-height:70px;margin-top:8px;font-size:13px}
 .wrow{display:flex;gap:8px}
 .fig{position:relative;height:180px;margin:12px 0 6px}.fig svg{position:absolute;inset:0;width:100%;height:100%;font-family:Cairo}
 details summary{cursor:pointer;padding:4px 0}
+.whob{display:flex;gap:6px;align-items:center}
+.lang{background:var(--card2);border:1px solid var(--line);color:var(--acc2);border-radius:999px;width:40px;height:36px;font:800 14px 'Cairo'}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2 .btn{margin-top:10px}
+.btn.scan{background:linear-gradient(135deg,#2b6cff,#7a3cff)}
+.scanbtn{display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:var(--card);border:1px dashed #4a5260;border-radius:16px;padding:16px;margin-top:10px;font-size:28px;cursor:pointer}
+.scanbtn b{font-size:16px}.scanbtn span{font-size:12.5px;color:var(--mut)}.scanbtn input{display:none}.scanbtn.off{opacity:.55}
+.prev{width:100%;max-height:260px;object-fit:contain;border-radius:14px;margin-top:12px;background:#000}
+.nfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.nfg label span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.verd{border:2px solid;border-radius:16px;padding:12px 14px;margin:6px 0}.vt{font-size:20px;font-weight:800}.vw{font-size:14px;line-height:1.8}
+.ltr{direction:ltr;unicode-bidi:isolate}
 .credit{color:var(--mut);font-size:11.5px;text-align:center;padding:16px;line-height:1.6}
 .credit a{color:var(--mut)}
 .warm{font-size:13.5px}
@@ -129,11 +139,11 @@ details summary{cursor:pointer;padding:4px 0}
 <body>
 <header class="hdr"><div>
   <h1 style="direction:ltr;text-align:right">Wolve <span>GYM</span> 💪</h1>
-  <div class="sub">تمرين وأكل على مقاسك</div></div><div id="who"></div>
+  <div class="sub" id="sub"></div></div><div id="who" class="whob"></div>
 </header>
 <div class="tabs" id="tabs"></div>
 <div id="view"></div>
-<div class="credit">صور التمارين من <a href="https://github.com/yuhonas/free-exercise-db" target="_blank">Free Exercise DB</a> (ملكية عامة) · الفيديوهات بتفتح على يوتيوب</div>
+<div class="credit" id="credit"></div>
 
 <div class="timer">
   <button onclick="startTimer(90)">⏱ 1:30</button>
@@ -301,79 +311,142 @@ const EX={
   s:['اقعد وحط ضهر دراعك على المسند.','امسك المقابض.','ارفع لفوق واعصر.','انزل ببطء لحد ما دراعك يتفرد تقريباً.'],
   x:['ترفع الكتف من المسند.','تنزل بسرعة.'],t:'بيعزل الباي تماماً، ومفيش فيه غش بالجسم.'}
 };
+const ENX={"Band_Assisted_Pull-Up":{"s":["Choke the band around the center of the pullup bar. You can use different bands to provide varying levels of assistance.","Pull the end of the band down, and place one bent knee into the loop, ensuring it won't slip out. Take a medium to wide grip on the bar. This will be your starting position.","Pull yourself upward by contracting the lats as you flex the elbow. The elbow should be driven to your side. Pull to the front, attempting to get your chin over the bar. Avoid swinging or jerking movements.","After a brief pause, return to the starting position."],"m":["lats","abdominals","forearms"]},"Barbell_Bench_Press_-_Medium_Grip":{"s":["Lie back on a flat bench. Using a medium width grip (a grip that creates a 90-degree angle in the middle of the movement between the forearms and the upper arms), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.","From the starting position, breathe in and begin coming down slowly until the bar touches your middle chest.","After a brief pause, push the bar back to the starting position as you breathe out. Focus on pushing the bar using your chest muscles. Lock your arms and squeeze your chest in the contracted position at the top of the motion, hold for a second and then start coming down slowly again. Tip: Ideally, lowering the weight should take about twice as long as raising it.","Repeat the movement for the prescribed amount of repetitions.","When you are done, place the bar back in the rack."],"m":["chest","shoulders","triceps"]},"Barbell_Curl":{"s":["Stand up with your torso upright while holding a barbell at a shoulder-width grip. The palm of your hands should be facing forward and the elbows should be close to the torso. This will be your starting position.","While holding the upper arms stationary, curl the weights forward while contracting the biceps as you breathe out. Tip: Only the forearms should move.","Continue the movement until your biceps are fully contracted and the bar is at shoulder level. Hold the contracted position for a second and squeeze the biceps hard.","Slowly begin to bring the bar back to starting position as your breathe in.","Repeat for the recommended amount of repetitions."],"m":["biceps","forearms"]},"Barbell_Deadlift":{"s":["Stand in front of a loaded barbell.","While keeping the back as straight as possible, bend your knees, bend forward and grasp the bar using a medium (shoulder width) overhand grip. This will be the starting position of the exercise. Tip: If it is difficult to hold on to the bar with this grip, alternate your grip or use wrist straps.","While holding the bar, start the lift by pushing with your legs while simultaneously getting your torso to the upright position as you breathe out. In the upright position, stick your chest out and contract the back by bringing the shoulder blades back. Think of how the soldiers in the military look when they are in standing in attention.","Go back to the starting position by bending at the knees while simultaneously leaning the torso forward at the waist while keeping the back straight. When the weights on the bar touch the floor you are back at the starting position and ready to perform another repetition.","Perform the amount of repetitions prescribed in the program."],"m":["lower back","calves","forearms"]},"Barbell_Full_Squat":{"s":["This exercise is best performed inside a squat rack for safety purposes. To begin, first set the bar on a rack just above shoulder level. Once the correct height is chosen and the bar is loaded, step under the bar and place the back of your shoulders (slightly below the neck) across it.","Hold on to the bar using both arms at each side and lift it off the rack by first pushing with your legs and at the same time straightening your torso.","Step away from the rack and position your legs using a shoulder-width medium stance with the toes slightly pointed out. Keep your head up at all times and maintain a straight back. This will be your starting position.","Begin to slowly lower the bar by bending the knees and sitting back with your hips as you maintain a straight posture with the head up. Continue down until your hamstrings are on your calves. Inhale as you perform this portion of the movement.","Begin to raise the bar as you exhale by pushing the floor with the heel or middle of your foot as you straighten the legs and extend the hips to go back to the starting position.","Repeat for the recommended amount of repetitions."],"m":["quadriceps","calves","glutes"]},"Barbell_Hip_Thrust":{"s":["Begin seated on the ground with a bench directly behind you. Have a loaded barbell over your legs. Using a fat bar or having a pad on the bar can greatly reduce the discomfort caused by this exercise.","Roll the bar so that it is directly above your hips, and lean back against the bench so that your shoulder blades are near the top of it.","Begin the movement by driving through your feet, extending your hips vertically through the bar. Your weight should be supported by your shoulder blades and your feet. Extend as far as possible, then reverse the motion to return to the starting position."],"m":["glutes","calves","hamstrings"]},"Barbell_Shrug":{"s":["Stand up straight with your feet at shoulder width as you hold a barbell with both hands in front of you using a pronated grip (palms facing the thighs). Tip: Your hands should be a little wider than shoulder width apart. You can use wrist wraps for this exercise for a better grip. This will be your starting position.","Raise your shoulders up as far as you can go as you breathe out and hold the contraction for a second. Tip: Refrain from trying to lift the barbell by using your biceps.","Slowly return to the starting position as you breathe in.","Repeat for the recommended amount of repetitions."],"m":["traps"]},"Bench_Dips":{"s":["For this exercise you will need to place a bench behind your back. With the bench perpendicular to your body, and while looking away from it, hold on to the bench on its edge with the hands fully extended, separated at shoulder width. The legs will be extended forward, bent at the waist and perpendicular to your torso. This will be your starting position.","Slowly lower your body as you inhale by bending at the elbows until you lower yourself far enough to where there is an angle slightly smaller than 90 degrees between the upper arm and the forearm. Tip: Keep the elbows as close as possible throughout the movement. Forearms should always be pointing down.","Using your triceps to bring your torso up again, lift yourself back to the starting position.","Repeat for the recommended amount of repetitions."],"m":["triceps","chest","shoulders"]},"Bent_Over_Barbell_Row":{"s":["Holding a barbell with a pronated grip (palms facing down), bend your knees slightly and bring your torso forward, by bending at the waist, while keeping the back straight until it is almost parallel to the floor. Tip: Make sure that you keep the head up. The barbell should hang directly in front of you as your arms hang perpendicular to the floor and your torso. This is your starting position.","Now, while keeping the torso stationary, breathe out and lift the barbell to you. Keep the elbows close to the body and only use the forearms to hold the weight. At the top contracted position, squeeze the back muscles and hold for a brief pause.","Then inhale and slowly lower the barbell back to the starting position.","Repeat for the recommended amount of repetitions."],"m":["middle back","biceps","lats"]},"Butterfly":{"s":["Sit on the machine with your back flat on the pad.","Take hold of the handles. Tip: Your upper arms should be positioned parallel to the floor; adjust the machine accordingly. This will be your starting position.","Push the handles together slowly as you squeeze your chest in the middle. Breathe out during this part of the motion and hold the contraction for a second.","Return back to the starting position slowly as you inhale until your chest muscles are fully stretched.","Repeat for the recommended amount of repetitions."],"m":["chest"]},"Cable_Crunch":{"s":["Kneel below a high pulley that contains a rope attachment.","Grasp cable rope attachment and lower the rope until your hands are placed next to your face.","Flex your hips slightly and allow the weight to hyperextend the lower back. This will be your starting position.","With the hips stationary, flex the waist as you contract the abs so that the elbows travel towards the middle of the thighs. Exhale as you perform this portion of the movement and hold the contraction for a second.","Slowly return to the starting position as you inhale. Tip: Make sure that you keep constant tension on the abs throughout the movement. Also, do not choose a weight so heavy that the lower back handles the brunt of the work.","Repeat for the recommended amount of repetitions."],"m":["abdominals"]},"Cable_Rope_Overhead_Triceps_Extension":{"s":["Attach a rope to the bottom pulley of the pulley machine.","Grasping the rope with both hands, extend your arms with your hands directly above your head using a neutral grip (palms facing each other). Your elbows should be in close to your head and the arms should be perpendicular to the floor with the knuckles aimed at the ceiling. This will be your starting position.","Slowly lower the rope behind your head as you hold the upper arms stationary. Inhale as you perform this movement and pause when your triceps are fully stretched.","Return to the starting position by flexing your triceps as you breathe out.","Repeat for the recommended amount of repetitions."],"m":["triceps"]},"Close-Grip_Barbell_Bench_Press":{"s":["Lie back on a flat bench. Using a close grip (around shoulder width), lift the bar from the rack and hold it straight over you with your arms locked. This will be your starting position.","As you breathe in, come down slowly until you feel the bar on your middle chest. Tip: Make sure that - as opposed to a regular bench press - you keep the elbows close to the torso at all times in order to maximize triceps involvement.","After a second pause, bring the bar back to the starting position as you breathe out and push the bar using your triceps muscles. Lock your arms in the contracted position, hold for a second and then start coming down slowly again. Tip: It should take at least twice as long to go down than to come up.","Repeat the movement for the prescribed amount of repetitions.","When you are done, place the bar back in the rack."],"m":["triceps","chest","shoulders"]},"Close-Grip_Front_Lat_Pulldown":{"s":["Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.","Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.","As you have both arms extended in front of you - while holding the bar at the chosen grip width - bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.","As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary (only the arms should move). The forearms should do no other work except for holding the bar; therefore do not try to pull the bar down using the forearms.","After a second in the contracted position, while squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.","6. Repeat this motion for the prescribed amount of repetitions."],"m":["lats","biceps","middle back"]},"Dead_Bug":{"s":["Begin lying on your back with your hands extended above you toward the ceiling.","Bring your feet, knees, and hips up to 90 degrees.","Exhale hard to bring your ribcage down and flatten your back onto the floor, rotating your pelvis up and squeezing your glutes. Hold this position throughout the movement. This will be your starting position.","Initiate the exercise by extending one leg, straightening the knee and hip to bring the leg just above the ground.","Maintain the position of your lumbar and pelvis as you perform the movement, as your back is going to want to arch.","Stay tight and return the working leg to the starting position.","Repeat on the opposite side, alternating until the set is complete."],"m":["abdominals"]},"Dips_-_Chest_Version":{"s":["For this exercise you will need access to parallel bars. To get yourself into the starting position, hold your body at arms length (arms locked) above the bars.","While breathing in, lower yourself slowly with your torso leaning forward around 30 degrees or so and your elbows flared out slightly until you feel a slight stretch in the chest.","Once you feel the stretch, use your chest to bring your body back to the starting position as you breathe out. Tip: Remember to squeeze the chest at the top of the movement for a second.","Repeat the movement for the prescribed amount of repetitions."],"m":["chest","shoulders","triceps"]},"Dumbbell_Bench_Press":{"s":["Lie down on a flat bench with a dumbbell in each hand resting on top of your thighs. The palms of your hands will be facing each other.","Then, using your thighs to help raise the dumbbells up, lift the dumbbells one at a time so that you can hold them in front of you at shoulder width.","Once at shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. The dumbbells should be just to the sides of your chest, with your upper arm and forearm creating a 90 degree angle. Be sure to maintain full control of the dumbbells at all times. This will be your starting position.","Then, as you breathe out, use your chest to push the dumbbells up. Lock your arms at the top of the lift and squeeze your chest, hold for a second and then begin coming down slowly. Tip: Ideally, lowering the weight should take about twice as long as raising it.","Repeat the movement for the prescribed amount of repetitions of your training program."],"m":["chest","shoulders","triceps"]},"Dumbbell_Bicep_Curl":{"s":["Stand up straight with a dumbbell in each hand at arm's length. Keep your elbows close to your torso and rotate the palms of your hands until they are facing forward. This will be your starting position.","Now, keeping the upper arms stationary, exhale and curl the weights while contracting your biceps. Continue to raise the weights until your biceps are fully contracted and the dumbbells are at shoulder level. Hold the contracted position for a brief pause as you squeeze your biceps.","Then, inhale and slowly begin to lower the dumbbells back to the starting position.","Repeat for the recommended amount of repetitions."],"m":["biceps","forearms"]},"Dumbbell_Flyes":{"s":["Lie down on a flat bench with a dumbbell on each hand resting on top of your thighs. The palms of your hand will be facing each other.","Then using your thighs to help raise the dumbbells, lift the dumbbells one at a time so you can hold them in front of you at shoulder width with the palms of your hands facing each other. Raise the dumbbells up like you're pressing them, but stop and hold just before you lock out. This will be your starting position.","With a slight bend on your elbows in order to prevent stress at the biceps tendon, lower your arms out at both sides in a wide arc until you feel a stretch on your chest. Breathe in as you perform this portion of the movement. Tip: Keep in mind that throughout the movement, the arms should remain stationary; the movement should only occur at the shoulder joint.","Return your arms back to the starting position as you squeeze your chest muscles and breathe out. Tip: Make sure to use the same arc of motion used to lower the weights.","Hold for a second at the contracted position and repeat the movement for the prescribed amount of repetitions."],"m":["chest"]},"Dumbbell_Lunges":{"s":["Stand with your torso upright holding two dumbbells in your hands by your sides. This will be your starting position.","Step forward with your right leg around 2 feet or so from the foot being left stationary behind and lower your upper body down, while keeping the torso upright and maintaining balance. Inhale as you go down. Note: As in the other exercises, do not allow your knee to go forward beyond your toes as you come down, as this will put undue stress on the knee joint. Make sure that you keep your front shin perpendicular to the ground.","Using mainly the heel of your foot, push up and go back to the starting position as you exhale.","Repeat the movement for the recommended amount of repetitions and then perform with the left leg."],"m":["quadriceps","calves","glutes"]},"Dumbbell_Shoulder_Press":{"s":["While holding a dumbbell in each hand, sit on a military press bench or utility bench that has back support. Place the dumbbells upright on top of your thighs.","Now raise the dumbbells to shoulder height one at a time using your thighs to help propel them up into position.","Make sure to rotate your wrists so that the palms of your hands are facing forward. This is your starting position.","Now, exhale and push the dumbbells upward until they touch at the top.","Then, after a brief pause at the top contracted position, slowly lower the weights back down to the starting position while inhaling.","Repeat for the recommended amount of repetitions."],"m":["shoulders","triceps"]},"Face_Pull":{"s":["Facing a high pulley with a rope or dual handles attached, pull the weight directly towards your face, separating your hands as you do so. Keep your upper arms parallel to the ground."],"m":["shoulders","middle back"]},"Goblet_Squat":{"s":["Stand holding a light kettlebell by the horns close to your chest. This will be your starting position.","Squat down between your legs until your hamstrings are on your calves. Keep your chest and head up and your back straight.","At the bottom position, pause and use your elbows to push your knees out. Return to the starting position, and repeat for 10-20 repetitions."],"m":["quadriceps","calves","glutes"]},"Hammer_Curls":{"s":["Stand up with your torso upright and a dumbbell on each hand being held at arms length. The elbows should be close to the torso.","The palms of the hands should be facing your torso. This will be your starting position.","Now, while holding your upper arm stationary, exhale and curl the weight forward while contracting the biceps. Continue to raise the weight until the biceps are fully contracted and the dumbbell is at shoulder level. Hold the contracted position for a brief moment as you squeeze the biceps. Tip: Focus on keeping the elbow stationary and only moving your forearm.","After the brief pause, inhale and slowly begin the lower the dumbbells back down to the starting position.","Repeat for the recommended amount of repetitions."],"m":["biceps"]},"Hanging_Leg_Raise":{"s":["Hang from a chin-up bar with both arms extended at arms length in top of you using either a wide grip or a medium grip. The legs should be straight down with the pelvis rolled slightly backwards. This will be your starting position.","Raise your legs until the torso makes a 90-degree angle with the legs. Exhale as you perform this movement and hold the contraction for a second or so.","Go back slowly to the starting position as you breathe in.","Repeat for the recommended amount of repetitions."],"m":["abdominals"]},"Incline_Dumbbell_Press":{"s":["Lie back on an incline bench with a dumbbell in each hand atop your thighs. The palms of your hands will be facing each other.","Then, using your thighs to help push the dumbbells up, lift the dumbbells one at a time so that you can hold them at shoulder width.","Once you have the dumbbells raised to shoulder width, rotate your wrists forward so that the palms of your hands are facing away from you. This will be your starting position.","Be sure to keep full control of the dumbbells at all times. Then breathe out and push the dumbbells up with your chest.","Lock your arms at the top, hold for a second, and then start slowly lowering the weight. Tip Ideally, lowering the weights should take about twice as long as raising them.","Repeat the movement for the prescribed amount of repetitions.","When you are done, place the dumbbells back on your thighs and then on the floor. This is the safest manner to release the dumbbells."],"m":["chest","shoulders","triceps"]},"Leg_Extensions":{"s":["For this exercise you will need to use a leg extension machine. First choose your weight and sit on the machine with your legs under the pad (feet pointed forward) and the hands holding the side bars. This will be your starting position. Tip: You will need to adjust the pad so that it falls on top of your lower leg (just above your feet). Also, make sure that your legs form a 90-degree angle between the lower and upper leg. If the angle is less than 90-degrees then that means the knee is over the toes which in turn creates undue stress at the knee joint. If the machine is designed that way, either look for another machine or just make sure that when you start executing the exercise you stop going down once you hit the 90-degree angle.","Using your quadriceps, extend your legs to the maximum as you exhale. Ensure that the rest of the body remains stationary on the seat. Pause a second on the contracted position.","Slowly lower the weight back to the original position as you inhale, ensuring that you do not go past the 90-degree angle limit.","Repeat for the recommended amount of times."],"m":["quadriceps"]},"Leg_Press":{"s":["Using a leg press machine, sit down on the machine and place your legs on the platform directly in front of you at a medium (shoulder width) foot stance. (Note: For the purposes of this discussion we will use the medium stance described above which targets overall development; however you can choose any of the three stances described in the foot positioning section).","Lower the safety bars holding the weighted platform in place and press the platform all the way up until your legs are fully extended in front of you. Tip: Make sure that you do not lock your knees. Your torso and the legs should make a perfect 90-degree angle. This will be your starting position.","As you inhale, slowly lower the platform until your upper and lower legs make a 90-degree angle.","Pushing mainly with the heels of your feet and using the quadriceps go back to the starting position as you exhale.","Repeat for the recommended amount of repetitions and ensure to lock the safety pins properly once you are done. You do not want that platform falling on you fully loaded."],"m":["quadriceps","calves","glutes"]},"Lying_Leg_Curls":{"s":["Adjust the machine lever to fit your height and lie face down on the leg curl machine with the pad of the lever on the back of your legs (just a few inches under the calves). Tip: Preferably use a leg curl machine that is angled as opposed to flat since an angled position is more favorable for hamstrings recruitment.","Keeping the torso flat on the bench, ensure your legs are fully stretched and grab the side handles of the machine. Position your toes straight (or you can also use any of the other two stances described on the foot positioning section). This will be your starting position.","As you exhale, curl your legs up as far as possible without lifting the upper legs from the pad. Once you hit the fully contracted position, hold it for a second.","As you inhale, bring the legs back to the initial position. Repeat for the recommended amount of repetitions."],"m":["hamstrings"]},"Machine_Bench_Press":{"s":["Sit down on the Chest Press Machine and select the weight.","Step on the lever provided by the machine since it will help you to bring the handles forward so that you can grab the handles and fully extend the arms.","Grab the handles with a palms-down grip and lift your elbows so that your upper arms are parallel to the floor to the sides of your torso. Tip: Your forearms will be pointing forward since you are grabbing the handles. Once you bring the handles forward and extend the arms you will be at the starting position.","Now bring the handles back towards you as you breathe in.","Push the handles away from you as you flex your pecs and you breathe out. Hold the contraction for a second before going back to the starting position.","Repeat for the recommended amount of reps.","When finished step on the lever again and slowly get the handles back to their original place."],"m":["chest","shoulders","triceps"]},"Machine_Preacher_Curls":{"s":["Sit down on the Preacher Curl Machine and select the weight.","Place the back of your upper arms (your triceps) on the preacher pad provided and grab the handles using an underhand grip (palms facing up). Tip: Make sure that when you place the arms on the pad you keep the elbows in. This will be your starting position.","Now lift the handles as you exhale and you contract the biceps. At the top of the position make sure that you hold the contraction for a second. Tip: Only the forearms should move. The upper arms should remain stationary and on the pad at all times.","Lower the handles slowly back to the starting position as you inhale.","Repeat for the recommended amount of repetitions."],"m":["biceps"]},"Machine_Shoulder_Military_Press":{"s":["Sit down on the Shoulder Press Machine and select the weight.","Grab the handles to your sides as you keep the elbows bent and in line with your torso. This will be your starting position.","Now lift the handles as you exhale and you extend the arms fully. At the top of the position make sure that you hold the contraction for a second.","Lower the handles slowly back to the starting position as you inhale.","Repeat for the recommended amount of repetitions."],"m":["shoulders","triceps"]},"One-Arm_Dumbbell_Row":{"s":["Choose a flat bench and place a dumbbell on each side of it.","Place the right leg on top of the end of the bench, bend your torso forward from the waist until your upper body is parallel to the floor, and place your right hand on the other end of the bench for support.","Use the left hand to pick up the dumbbell on the floor and hold the weight while keeping your lower back straight. The palm of the hand should be facing your torso. This will be your starting position.","Pull the resistance straight up to the side of your chest, keeping your upper arm close to your side and keeping the torso stationary. Breathe out as you perform this step. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. Also, make sure that the force is performed with the back muscles and not the arms. Finally, the upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the dumbbell; therefore do not try to pull the dumbbell up using the forearms.","Lower the resistance straight down to the starting position. Breathe in as you perform this step.","Repeat the movement for the specified amount of repetitions.","Switch sides and repeat again with the other arm."],"m":["middle back","biceps","lats"]},"Plank":{"s":["Get into a prone position on the floor, supporting your weight on your toes and your forearms. Your arms are bent and directly below the shoulder.","Keep your body straight at all times, and hold this position as long as possible. To increase difficulty, an arm or leg can be raised."],"m":["abdominals"]},"Pullups":{"s":["Grab the pull-up bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than your shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.","As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.","Pull your torso up until the bar touches your upper chest by drawing the shoulders and the upper arms down and back. Exhale as you perform this portion of the movement. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary as it moves through space and only the arms should move. The forearms should do no other work other than hold the bar.","After a second on the contracted position, start to inhale and slowly lower your torso back to the starting position when your arms are fully extended and the lats are fully stretched.","Repeat this motion for the prescribed amount of repetitions."],"m":["lats","biceps","middle back"]},"Pushups":{"s":["Lie on the floor face down and place your hands about 36 inches apart while holding your torso up at arms length.","Next, lower yourself downward until your chest almost touches the floor as you inhale.","Now breathe out and press your upper body back up to the starting position while squeezing your chest.","After a brief pause at the top contracted position, you can begin to lower yourself downward again for as many repetitions as needed."],"m":["chest","shoulders","triceps"]},"Reverse_Flyes":{"s":["To begin, lie down on an incline bench with the chest and stomach pressing against the incline. Have the dumbbells in each hand with the palms facing each other (neutral grip).","Extend the arms in front of you so that they are perpendicular to the angle of the bench. The legs should be stationary while applying pressure with the ball of your toes. This is the starting position.","Maintaining the slight bend of the elbows, move the weights out and away from each other (to the side) in an arc motion while exhaling. Tip: Try to squeeze your shoulder blades together to get the best results from this exercise.","The arms should be elevated until they are parallel to the floor.","Feel the contraction and slowly lower the weights back down to the starting position while inhaling.","Repeat for the recommended amount of repetitions."],"m":["shoulders"]},"Romanian_Deadlift":{"s":["Put a barbell in front of you on the ground and grab it using a pronated (palms facing down) grip that a little wider than shoulder width. Tip: Depending on the weight used, you may need wrist wraps to perform the exercise and also a raised platform in order to allow for better range of motion.","Bend the knees slightly and keep the shins vertical, hips back and back straight. This will be your starting position.","Keeping your back and arms completely straight at all times, use your hips to lift the bar as you exhale. Tip: The movement should not be fast but steady and under control.","Once you are standing completely straight up, lower the bar by pushing the hips back, only slightly bending the knees, unlike when squatting. Tip: Take a deep breath at the start of the movement and keep your chest up. Hold your breath as you lower and exhale as you complete the movement.","Repeat for the recommended amount of repetitions."],"m":["hamstrings","calves","glutes"]},"Seated_Cable_Rows":{"s":["For this exercise you will need access to a low pulley row machine with a V-bar. Note: The V-bar will enable you to have a neutral grip where the palms of your hands face each other. To get into the starting position, first sit down on the machine and place your feet on the front platform or crossbar provided making sure that your knees are slightly bent and not locked.","Lean over as you keep the natural alignment of your back and grab the V-bar handles.","With your arms extended pull back until your torso is at a 90-degree angle from your legs. Your back should be slightly arched and your chest should be sticking out. You should be feeling a nice stretch on your lats as you hold the bar in front of you. This is the starting position of the exercise.","Keeping the torso stationary, pull the handles back towards your torso while keeping the arms close to it until you touch the abdominals. Breathe out as you perform that movement. At that point you should be squeezing your back muscles hard. Hold that contraction for a second and slowly go back to the original position while breathing in.","Repeat for the recommended amount of repetitions."],"m":["middle back","biceps","lats"]},"Seated_Calf_Raise":{"s":["Sit on the machine and place your toes on the lower portion of the platform provided with the heels extending off. Choose the toe positioning of your choice (forward, in, or out) as per the beginning of this chapter.","Place your lower thighs under the lever pad, which will need to be adjusted according to the height of your thighs. Now place your hands on top of the lever pad in order to prevent it from slipping forward.","Lift the lever slightly by pushing your heels up and release the safety bar. This will be your starting position.","Slowly lower your heels by bending at the ankles until the calves are fully stretched. Inhale as you perform this movement.","Raise the heels by extending the ankles as high as possible as you contract the calves and breathe out. Hold the top contraction for a second.","Repeat for the recommended amount of repetitions."],"m":["calves"]},"Side_Lateral_Raise":{"s":["Pick a couple of dumbbells and stand with a straight torso and the dumbbells by your side at arms length with the palms of the hand facing you. This will be your starting position.","While maintaining the torso in a stationary position (no swinging), lift the dumbbells to your side with a slight bend on the elbow and the hands slightly tilted forward as if pouring water in a glass. Continue to go up until you arms are parallel to the floor. Exhale as you execute this movement and pause for a second at the top.","Lower the dumbbells back down slowly to the starting position as you inhale.","Repeat for the recommended amount of repetitions."],"m":["shoulders"]},"Split_Squat_with_Dumbbells":{"s":["Position yourself into a staggered stance with the rear foot elevated and front foot forward.","Hold a dumbbell in each hand, letting them hang at the sides. This will be your starting position.","Begin by descending, flexing your knee and hip to lower your body down. Maintain good posture througout the movement. Keep the front knee in line with the foot as you perform the exercise.","At the bottom of the movement, drive through the heel to extend the knee and hip to return to the starting position."],"m":["quadriceps","glutes","hamstrings"]},"Standing_Calf_Raises":{"s":["Adjust the padded lever of the calf raise machine to fit your height.","Place your shoulders under the pads provided and position your toes facing forward (or using any of the two other positions described at the beginning of the chapter). The balls of your feet should be secured on top of the calf block with the heels extending off it. Push the lever up by extending your hips and knees until your torso is standing erect. The knees should be kept with a slight bend; never locked. Toes should be facing forward, outwards or inwards as described at the beginning of the chapter. This will be your starting position.","Raise your heels as you breathe out by extending your ankles as high as possible and flexing your calf. Ensure that the knee is kept stationary at all times. There should be no bending at any time. Hold the contracted position by a second before you start to go back down.","Go back slowly to the starting position as you breathe in by lowering your heels as you bend the ankles until calves are stretched.","Repeat for the recommended amount of repetitions."],"m":["calves"]},"Standing_Military_Press":{"s":["Start by placing a barbell that is about chest high on a squat rack. Once you have selected the weights, grab the barbell using a pronated (palms facing forward) grip. Make sure to grip the bar wider than shoulder width apart from each other.","Slightly bend the knees and place the barbell on your collar bone. Lift the barbell up keeping it lying on your chest. Take a step back and position your feet shoulder width apart from each other.","Once you pick up the barbell with the correct grip length, lift the bar up over your head by locking your arms. Hold at about shoulder level and slightly in front of your head. This is your starting position.","Lower the bar down to the collarbone slowly as you inhale.","Lift the bar back up to the starting position as you exhale.","Repeat for the recommended amount of repetitions."],"m":["shoulders","triceps"]},"Stiff-Legged_Dumbbell_Deadlift":{"s":["Grasp a couple of dumbbells holding them by your side at arm's length.","Stand with your torso straight and your legs spaced using a shoulder width or narrower stance. The knees should be slightly bent. This is your starting position.","Keeping the knees stationary, lower the dumbbells to over the top of your feet by bending at the waist while keeping your back straight. Keep moving forward as if you were going to pick something from the floor until you feel a stretch on the hamstrings. Exhale as you perform this movement","Start bringing your torso up straight again by extending your hips and waist until you are back at the starting position. Inhale as you perform this movement.","Repeat for the recommended amount of repetitions."],"m":["hamstrings","glutes","lower back"]},"T-Bar_Row_with_Handle":{"s":["Position a bar into a landmine or in a corner to keep it from moving. Load an appropriate weight onto your end.","Stand over the bar, and position a Double D row handle around the bar next to the collar. Using your hips and legs, rise to a standing position.","Assume a wide stance with your hips back and your chest up. Your arms should be extended. This will be your starting position.","Pull the weight to your upper abdomen by retracting the shoulder blades and flexing the elbows. Do not jerk the weight or cheat during the movement.","After a brief pause, return to the starting position."],"m":["middle back","biceps","lats"]},"Triceps_Pushdown":{"s":["Attach a straight or angled bar to a high pulley and grab with an overhand grip (palms facing down) at shoulder width.","Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the bar. This is your starting position.","Using the triceps, bring the bar down until it touches the front of your thighs and the arms are fully extended perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.","After a second hold at the contracted position, bring the bar slowly up to the starting point. Breathe in as you perform this step.","Repeat for the recommended amount of repetitions."],"m":["triceps"]},"Triceps_Pushdown_-_Rope_Attachment":{"s":["Attach a rope attachment to a high pulley and grab with a neutral grip (palms facing each other).","Standing upright with the torso straight and a very small inclination forward, bring the upper arms close to your body and perpendicular to the floor. The forearms should be pointing up towards the pulley as they hold the rope with the palms facing each other. This is your starting position.","Using the triceps, bring the rope down as you bring each side of the rope to the side of your thighs. At the end of the movement the arms are fully extended and perpendicular to the floor. The upper arms should always remain stationary next to your torso and only the forearms should move. Exhale as you perform this movement.","After holding for a second, at the contracted position, bring the rope slowly up to the starting point. Breathe in as you perform this step.","Repeat for the recommended amount of repetitions."],"m":["triceps"]},"Wide-Grip_Lat_Pulldown":{"s":["Sit down on a pull-down machine with a wide bar attached to the top pulley. Make sure that you adjust the knee pad of the machine to fit your height. These pads will prevent your body from being raised by the resistance attached to the bar.","Grab the bar with the palms facing forward using the prescribed grip. Note on grips: For a wide grip, your hands need to be spaced out at a distance wider than shoulder width. For a medium grip, your hands need to be spaced out at a distance equal to your shoulder width and for a close grip at a distance smaller than your shoulder width.","As you have both arms extended in front of you holding the bar at the chosen grip width, bring your torso back around 30 degrees or so while creating a curvature on your lower back and sticking your chest out. This is your starting position.","As you breathe out, bring the bar down until it touches your upper chest by drawing the shoulders and the upper arms down and back. Tip: Concentrate on squeezing the back muscles once you reach the full contracted position. The upper torso should remain stationary and only the arms should move. The forearms should do no other work except for holding the bar; therefore do not try to pull down the bar using the forearms.","After a second at the contracted position squeezing your shoulder blades together, slowly raise the bar back to the starting position when your arms are fully extended and the lats are fully stretched. Inhale during this portion of the movement.","Repeat this motion for the prescribed amount of repetitions."],"m":["lats","biceps","middle back"]}};
+const EXE={
+Goblet_Squat:{x:['Knees caving in on the way up.','Heels lifting off the floor.','Rounding the back.'],t:'The best way to learn the squat. Master depth and form before adding weight.'},
+Barbell_Full_Squat:{x:['Looking down and rounding the back.','Only going half way down.','Weight shifting onto the toes.'],t:'Always set the safety bars in the rack and start with the empty bar.'},
+Leg_Press:{x:['Locking the knees out hard (risky for the joint).','Hips lifting off the seat at the bottom.','Dropping fast and bouncing.'],t:'Feet higher on the platform = more glutes and hamstrings; lower = more quads.'},
+Dumbbell_Lunges:{x:['Step too short so the knee travels far past the toes.','Leaning the torso forward.','Front knee caving in.'],t:'Reps are per leg. If balance is hard, start with bodyweight.'},
+Split_Squat_with_Dumbbells:{x:['Pushing with the back leg.','Wobbling side to side.'],t:'Great for leg shape and fixing left/right imbalances.'},
+Leg_Extensions:{x:['Swinging the body to lift the weight.','Dropping the weight fast.'],t:'An isolation move: do it after the big lifts, no need to go heavy.'},
+Romanian_Deadlift:{x:['Rounding the back (the worst mistake).','Bending the knees too much so it becomes a squat.','Bar drifting away from the legs.'],t:'Think of closing a door behind you with your hips. Move from the hips, not the back.'},
+'Stiff-Legged_Dumbbell_Deadlift':{x:['Rounding the back.','Going lower than your hamstring flexibility allows.'],t:'Easier than the barbell version, the best place for a beginner to start.'},
+Barbell_Hip_Thrust:{x:['Arching the lower back instead of lifting with the glutes.','Feet too close or too far.'],t:'Look forward, not at the ceiling, chin slightly tucked.'},
+Lying_Leg_Curls:{x:['Hips lifting off the pad.','Swinging the weight.'],t:'No lying machine? Use the seated leg curl the same way.'},
+Standing_Calf_Raises:{x:['Short, bouncy reps.','Bending the knees.'],t:'Calves love high reps and a pause at the top and bottom.'},
+Seated_Calf_Raise:{x:['Cutting the range short.','Going too heavy at the cost of form.'],t:'Alternate with the standing version to hit the whole calf.'},
+Dumbbell_Bench_Press:{x:['Flaring elbows to 90° (hard on shoulders).','Half reps.','Lifting the hips off the bench.'],t:'Dumbbells are safer than the bar for beginners and need no spotter.'},
+'Barbell_Bench_Press_-_Medium_Grip':{x:['Bouncing the bar off the chest.','Elbows flared to 90°.','Going heavy without a spotter.'],t:'Ask for a spot or use the Smith machine if you train alone.'},
+Incline_Dumbbell_Press:{x:['Bench too steep so it becomes a shoulder press.','Arching the back too much.'],t:'The upper chest gives the "full" look in a t-shirt.'},
+Machine_Bench_Press:{x:['Shoulders rolling forward on the push.','Letting the weight snap back.'],t:'A great pick for the first weeks while you learn to press.'},
+Pushups:{x:['Hips sagging.','Hips piked up.'],t:'Too hard? Hands on a bench. Too easy? Feet on a bench.'},
+Butterfly:{x:['Going too far back and straining the shoulder.','Swinging the weight.'],t:'An isolation move: use it at the end of chest work.'},
+'Wide-Grip_Lat_Pulldown':{x:['Pulling behind the neck.','Leaning way back and using momentum.','Pulling with the hands instead of the back.'],t:'Pull with your elbows, as if putting them in your back pockets.'},
+'Close-Grip_Front_Lat_Pulldown':{x:['Pulling only with the biceps.','Shrugging the shoulders up.'],t:'A good variation that hits the back from a different angle.'},
+'Band_Assisted_Pull-Up':{x:['Swinging.','Half reps.'],t:'As you get stronger, use less assistance until you can do it alone.'},
+Pullups:{x:['Kipping with the legs.','Not going all the way down.'],t:'Not there yet? Use the assisted version.'},
+Seated_Cable_Rows:{x:['Rocking the torso back and forth.','Shrugging the shoulders.'],t:'Pause a second at the end and squeeze the shoulder blades.'},
+'One-Arm_Dumbbell_Row':{x:['Twisting the torso to lift.','Pulling to the chest instead of the hip.'],t:'Reps are per arm.'},
+Bent_Over_Barbell_Row:{x:['Rounding the back.','Standing up as you pull.'],t:'If you feel your lower back more than your back, lower the weight.'},
+'T-Bar_Row_with_Handle':{x:['Back rounding.','Using the legs to heave the weight.'],t:'A great barbell-row alternative that is easier on the lower back.'},
+Dumbbell_Shoulder_Press:{x:['Arching the back hard.','Half reps.'],t:"Don't clang the dumbbells at the top, just bring them close."},
+Standing_Military_Press:{x:['Leaning back too much.','Using the legs (that becomes a push press).'],t:'One of the best strength lifts for the upper body.'},
+Machine_Shoulder_Military_Press:{x:['Back leaving the pad.','Rushing the reps.'],t:'A very safe choice for beginners.'},
+Side_Lateral_Raise:{x:['Going heavy and swinging.','Raising above the shoulder so the traps take over.'],t:'This builds the wide V-shape. Light weight, clean form.'},
+Face_Pull:{x:['Pulling with the lower back.','Too heavy.'],t:'Improves posture and protects the shoulder; pair it with chest work.'},
+Reverse_Flyes:{x:['Bobbing the torso up and down.','Too heavy.'],t:'You can also do it on the pec-deck machine facing the pad.'},
+Dumbbell_Bicep_Curl:{x:['Swinging the back.','Elbows drifting forward.'],t:'The slow lowering matters more than the lift.'},
+Hammer_Curls:{x:['Swinging.','Elbows moving.'],t:'Makes the arm look thicker from the side.'},
+Barbell_Curl:{x:['Using the back.','Half reps.'],t:'Wrist pain? Use the EZ bar.'},
+Triceps_Pushdown:{x:['Elbows moving up and down.','Leaning the whole body on the weight.'],t:'Triceps are two thirds of the arm, never skip them.'},
+'Triceps_Pushdown_-_Rope_Attachment':{x:['Elbows moving.','Shoulders taking over.'],t:'Spread the rope at the bottom for a stronger squeeze.'},
+Cable_Rope_Overhead_Triceps_Extension:{x:['Elbows flaring out.','Arching the back.'],t:'You can also do it seated with one dumbbell in both hands.'},
+Bench_Dips:{x:['Going too deep (hard on shoulders).','Elbows flaring out.'],t:'Bent knees make it easier, straight legs harder.'},
+Plank:{x:['Hips sagging.','Hips too high.','Holding your breath.'],t:'Add 5–10 seconds every week.'},
+Hanging_Leg_Raise:{x:['Swinging and using momentum.'],t:'Too hard? Raise bent knees instead of straight legs.'},
+Cable_Crunch:{x:['Pulling with the arms.','Hinging at the hips instead of crunching the abs.'],t:'One of the few ab moves you can load with weight.'},
+Dead_Bug:{x:['Lower back lifting off the floor.','Moving fast.'],t:'Excellent if your lower back feels weak.'},
+Dumbbell_Flyes:{x:['Going too deep and straining the shoulder.','Bending the elbows into a press.'],t:'Light weight and full range: the goal is stretch and squeeze.'},
+'Dips_-_Chest_Version':{x:['Going too deep (risky for shoulders).','Swinging.'],t:'Too hard? Use the assisted dip machine.'},
+Barbell_Deadlift:{x:['Rounding the back (the worst mistake).','Bar drifting away from the body.','Yanking with the arms.'],t:'Start very light and learn the movement. If your lower back takes over, drop the weight.'},
+Barbell_Shrug:{x:['Rolling the shoulders in circles.','Bending the elbows.'],t:'Dumbbells work too if more comfortable.'},
+'Close-Grip_Barbell_Bench_Press':{x:['Grip too narrow (hurts wrists).','Elbows flaring.'],t:'The best compound lift for triceps, you can go heavy.'},
+Machine_Preacher_Curls:{x:['Lifting the shoulders off the pad.','Dropping the weight fast.'],t:'Isolates the biceps completely, no cheating with the body.'}
+};
 
+// ================== اللغة ==================
+const L=(a,e)=>DB.lang=='en'?e:a;
+const GE={squat:'Squat / main legs',single:'Leg accessory',hinge:'Hamstrings & glutes',calf:'Calves',chest:'Chest',vpull:'Back (vertical pull)',hpull:'Back (row)',spress:'Shoulder press',sacc:'Shoulder accessory',bi:'Biceps',tri:'Triceps',core:'Core'};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const exN=id=>L(EX[id].n,EX[id].en);
+const exM=id=>DB.lang=='en'?ENX[id].m.map(cap):EX[id].m;
+const exS=id=>DB.lang=='en'?ENX[id].s:EX[id].s;
+const exX=id=>DB.lang=='en'?EXE[id].x:EX[id].x;
+const exT=id=>DB.lang=='en'?EXE[id].t:EX[id].t;
 
 // ================== أنواع البرامج ==================
-// m = تمرين أساسي ، a = تمرين مساعد ، c = بطن
 const SPL={
- fb:{n:'فول بودي',lv:'مبتدئ',dw:'3 أيام',sch:'مثلاً: أحد – ثلاثاء – خميس. بدّل بين A وB كل مرة (A-B-A، والأسبوع اللي بعده B-A-B).',
-  why:'كل عضلة بتتمرن 3 مرات في الأسبوع. ده أحسن اختيار لأول 2–4 شهور، ولو وقتك ضيق.',
-  days:{A:{t:'تمرين A',ex:[['Goblet_Squat','m'],['Dumbbell_Bench_Press','m'],['Wide-Grip_Lat_Pulldown','m'],['Dumbbell_Shoulder_Press','a'],['Plank','c']]},
-        B:{t:'تمرين B',ex:[['Leg_Press','m'],['Stiff-Legged_Dumbbell_Deadlift','m'],['Seated_Cable_Rows','m'],['One-Arm_Dumbbell_Row','a'],['Dumbbell_Bicep_Curl','a'],['Triceps_Pushdown','a']]}}},
- ul:{n:'علوي / سفلي',lv:'مبتدئ – متوسط',dw:'4 أيام',sch:'مثلاً: أحد علوي 1 – اتنين سفلي 1 – (راحة) – أربع علوي 2 – خميس سفلي 2.',
-  why:'كل عضلة بتتمرن مرتين في الأسبوع بحجم أكبر. ده أحسن نقلة بعد الفول بودي.',
-  days:{U1:{t:'علوي 1',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Bent_Over_Barbell_Row','m'],['Dumbbell_Shoulder_Press','a'],['Wide-Grip_Lat_Pulldown','a'],['Side_Lateral_Raise','a'],['Dumbbell_Bicep_Curl','a'],['Triceps_Pushdown','a']]},
-        L1:{t:'سفلي 1',ex:[['Barbell_Full_Squat','m'],['Romanian_Deadlift','m'],['Dumbbell_Lunges','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Hanging_Leg_Raise','c']]},
-        U2:{t:'علوي 2',ex:[['Incline_Dumbbell_Press','m'],['Band_Assisted_Pull-Up','m'],['Seated_Cable_Rows','a'],['Butterfly','a'],['Face_Pull','a'],['Hammer_Curls','a'],['Cable_Rope_Overhead_Triceps_Extension','a']]},
-        L2:{t:'سفلي 2',ex:[['Leg_Press','m'],['Barbell_Hip_Thrust','m'],['Split_Squat_with_Dumbbells','a'],['Leg_Extensions','a'],['Seated_Calf_Raise','a'],['Cable_Crunch','c']]}}},
- ppl:{n:'بوش / بول / ليج',lv:'متوسط',dw:'3 أو 6 أيام',sch:'3 أيام: بوش – بول – ليج بيوم راحة بينهم. 6 أيام: بوش – بول – ليج – بوش – بول – ليج، وبعدين يوم راحة.',
-  why:'بوش = عضلات الدفع (صدر، كتف، تراي). بول = عضلات السحب (ضهر، باي). ليج = الرجل. لو عملته 6 أيام يبقى من أقوى البرامج للضخامة.',
-  days:{PU:{t:'بوش (دفع)',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Incline_Dumbbell_Press','m'],['Dumbbell_Shoulder_Press','m'],['Side_Lateral_Raise','a'],['Triceps_Pushdown_-_Rope_Attachment','a'],['Cable_Rope_Overhead_Triceps_Extension','a']]},
-        PL:{t:'بول (سحب)',ex:[['Bent_Over_Barbell_Row','m'],['Wide-Grip_Lat_Pulldown','m'],['Seated_Cable_Rows','a'],['Face_Pull','a'],['Barbell_Curl','a'],['Hammer_Curls','a']]},
-        LG:{t:'ليج (رجل)',ex:[['Barbell_Full_Squat','m'],['Romanian_Deadlift','m'],['Leg_Press','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Hanging_Leg_Raise','c']]}}},
- bro:{n:'عضلة كل يوم',lv:'متوسط',dw:'5 أيام',sch:'مثلاً: أحد صدر – اتنين ضهر – ثلاثاء رجل – أربع كتف – خميس دراع، والجمعة والسبت راحة.',
-  why:'التقسيمة الكلاسيكية: كل يوم لعضلة لوحدها بحجم كبير وضخ عالي. كل عضلة بتتمرن مرة واحدة في الأسبوع.',
-  days:{CH:{t:'صدر',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Incline_Dumbbell_Press','m'],['Machine_Bench_Press','a'],['Butterfly','a'],['Dips_-_Chest_Version','a'],['Plank','c']]},
-        BK:{t:'ضهر',ex:[['Band_Assisted_Pull-Up','m'],['Bent_Over_Barbell_Row','m'],['One-Arm_Dumbbell_Row','a'],['Close-Grip_Front_Lat_Pulldown','a'],['Barbell_Shrug','a']]},
-        LG:{t:'رجل',ex:[['Barbell_Full_Squat','m'],['Leg_Press','m'],['Romanian_Deadlift','a'],['Leg_Extensions','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a']]},
-        SH:{t:'كتف',ex:[['Standing_Military_Press','m'],['Dumbbell_Shoulder_Press','a'],['Side_Lateral_Raise','a'],['Reverse_Flyes','a'],['Face_Pull','a'],['Hanging_Leg_Raise','c']]},
-        AR:{t:'دراع',ex:[['Close-Grip_Barbell_Bench_Press','m'],['Barbell_Curl','a'],['Triceps_Pushdown_-_Rope_Attachment','a'],['Hammer_Curls','a'],['Cable_Rope_Overhead_Triceps_Extension','a'],['Machine_Preacher_Curls','a']]}}},
- arn:{n:'تقسيمة أرنولد',lv:'متقدم',dw:'6 أيام',sch:'صدر وضهر – كتف ودراع – رجل، وبعدين تكررهم تاني، ويوم راحة.',
-  why:'كل عضلة مرتين في الأسبوع بحجم عالي جداً. مناسبة لو ليك 6 شهور تمرين أو أكتر ونومك وأكلك مظبوطين.',
-  days:{CB:{t:'صدر + ضهر',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Pullups','m'],['Incline_Dumbbell_Press','a'],['Bent_Over_Barbell_Row','a'],['Dumbbell_Flyes','a'],['Seated_Cable_Rows','a']]},
-        SA:{t:'كتف + دراع',ex:[['Standing_Military_Press','m'],['Side_Lateral_Raise','a'],['Reverse_Flyes','a'],['Barbell_Curl','a'],['Close-Grip_Barbell_Bench_Press','a'],['Hammer_Curls','a'],['Triceps_Pushdown','a']]},
-        LG:{t:'رجل',ex:[['Barbell_Full_Squat','m'],['Barbell_Deadlift','m'],['Leg_Press','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Cable_Crunch','c']]}}}
+ fb:{n:'فول بودي',nE:'Full Body',lv:'مبتدئ',lvE:'Beginner',dw:'3 أيام',dwE:'3 days',sch:'مثلاً: أحد – ثلاثاء – خميس. بدّل بين A وB كل مرة.',schE:'e.g. Sun – Tue – Thu. Alternate A and B each session.',
+  why:'كل عضلة بتتمرن 3 مرات في الأسبوع. ده أحسن اختيار لأول 2–4 شهور، ولو وقتك ضيق.',whyE:'Every muscle trained 3× a week. The best choice for the first 2–4 months or a busy schedule.',
+  days:{A:{t:'تمرين A',tE:'Workout A',ex:[['Goblet_Squat','m'],['Dumbbell_Bench_Press','m'],['Wide-Grip_Lat_Pulldown','m'],['Dumbbell_Shoulder_Press','a'],['Plank','c']]},
+        B:{t:'تمرين B',tE:'Workout B',ex:[['Leg_Press','m'],['Stiff-Legged_Dumbbell_Deadlift','m'],['Seated_Cable_Rows','m'],['One-Arm_Dumbbell_Row','a'],['Dumbbell_Bicep_Curl','a'],['Triceps_Pushdown','a']]}}},
+ ul:{n:'علوي / سفلي',nE:'Upper / Lower',lv:'مبتدئ – متوسط',lvE:'Beginner – Intermediate',dw:'4 أيام',dwE:'4 days',sch:'مثلاً: أحد علوي 1 – اتنين سفلي 1 – راحة – أربع علوي 2 – خميس سفلي 2.',schE:'e.g. Sun Upper 1 – Mon Lower 1 – rest – Wed Upper 2 – Thu Lower 2.',
+  why:'كل عضلة بتتمرن مرتين في الأسبوع بحجم أكبر. ده أحسن نقلة بعد الفول بودي.',whyE:'Every muscle twice a week with more volume. The natural next step after Full Body.',
+  days:{U1:{t:'علوي 1',tE:'Upper 1',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Bent_Over_Barbell_Row','m'],['Dumbbell_Shoulder_Press','a'],['Wide-Grip_Lat_Pulldown','a'],['Side_Lateral_Raise','a'],['Dumbbell_Bicep_Curl','a'],['Triceps_Pushdown','a']]},
+        L1:{t:'سفلي 1',tE:'Lower 1',ex:[['Barbell_Full_Squat','m'],['Romanian_Deadlift','m'],['Dumbbell_Lunges','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Hanging_Leg_Raise','c']]},
+        U2:{t:'علوي 2',tE:'Upper 2',ex:[['Incline_Dumbbell_Press','m'],['Band_Assisted_Pull-Up','m'],['Seated_Cable_Rows','a'],['Butterfly','a'],['Face_Pull','a'],['Hammer_Curls','a'],['Cable_Rope_Overhead_Triceps_Extension','a']]},
+        L2:{t:'سفلي 2',tE:'Lower 2',ex:[['Leg_Press','m'],['Barbell_Hip_Thrust','m'],['Split_Squat_with_Dumbbells','a'],['Leg_Extensions','a'],['Seated_Calf_Raise','a'],['Cable_Crunch','c']]}}},
+ ppl:{n:'بوش / بول / ليج',nE:'Push / Pull / Legs',lv:'متوسط',lvE:'Intermediate',dw:'3 أو 6 أيام',dwE:'3 or 6 days',sch:'3 أيام: بوش – بول – ليج بيوم راحة بينهم. 6 أيام: كرّرهم مرتين وبعدين يوم راحة.',schE:'3 days: Push – Pull – Legs with rest days between. 6 days: run it twice, then rest.',
+  why:'بوش = صدر وكتف وتراي. بول = ضهر وباي. ليج = رجل. لو عملته 6 أيام يبقى من أقوى البرامج للضخامة.',whyE:'Push = chest, shoulders, triceps. Pull = back, biceps. Legs = legs. On 6 days it is one of the best programs for size.',
+  days:{PU:{t:'بوش (دفع)',tE:'Push',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Incline_Dumbbell_Press','m'],['Dumbbell_Shoulder_Press','m'],['Side_Lateral_Raise','a'],['Triceps_Pushdown_-_Rope_Attachment','a'],['Cable_Rope_Overhead_Triceps_Extension','a']]},
+        PL:{t:'بول (سحب)',tE:'Pull',ex:[['Bent_Over_Barbell_Row','m'],['Wide-Grip_Lat_Pulldown','m'],['Seated_Cable_Rows','a'],['Face_Pull','a'],['Barbell_Curl','a'],['Hammer_Curls','a']]},
+        LG:{t:'ليج (رجل)',tE:'Legs',ex:[['Barbell_Full_Squat','m'],['Romanian_Deadlift','m'],['Leg_Press','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Hanging_Leg_Raise','c']]}}},
+ bro:{n:'عضلة كل يوم',nE:'Bro Split',lv:'متوسط',lvE:'Intermediate',dw:'5 أيام',dwE:'5 days',sch:'مثلاً: أحد صدر – اتنين ضهر – ثلاثاء رجل – أربع كتف – خميس دراع.',schE:'e.g. Sun Chest – Mon Back – Tue Legs – Wed Shoulders – Thu Arms.',
+  why:'كل يوم لعضلة واحدة بحجم كبير وضخ عالي. كل عضلة بتتمرن مرة في الأسبوع.',whyE:'One muscle group per day with high volume and pump. Each muscle once a week.',
+  days:{CH:{t:'صدر',tE:'Chest',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Incline_Dumbbell_Press','m'],['Machine_Bench_Press','a'],['Butterfly','a'],['Dips_-_Chest_Version','a'],['Plank','c']]},
+        BK:{t:'ضهر',tE:'Back',ex:[['Band_Assisted_Pull-Up','m'],['Bent_Over_Barbell_Row','m'],['One-Arm_Dumbbell_Row','a'],['Close-Grip_Front_Lat_Pulldown','a'],['Barbell_Shrug','a']]},
+        LG:{t:'رجل',tE:'Legs',ex:[['Barbell_Full_Squat','m'],['Leg_Press','m'],['Romanian_Deadlift','a'],['Leg_Extensions','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a']]},
+        SH:{t:'كتف',tE:'Shoulders',ex:[['Standing_Military_Press','m'],['Dumbbell_Shoulder_Press','a'],['Side_Lateral_Raise','a'],['Reverse_Flyes','a'],['Face_Pull','a'],['Hanging_Leg_Raise','c']]},
+        AR:{t:'دراع',tE:'Arms',ex:[['Close-Grip_Barbell_Bench_Press','m'],['Barbell_Curl','a'],['Triceps_Pushdown_-_Rope_Attachment','a'],['Hammer_Curls','a'],['Cable_Rope_Overhead_Triceps_Extension','a'],['Machine_Preacher_Curls','a']]}}},
+ arn:{n:'تقسيمة أرنولد',nE:'Arnold Split',lv:'متقدم',lvE:'Advanced',dw:'6 أيام',dwE:'6 days',sch:'صدر وضهر – كتف ودراع – رجل، وتكررهم تاني، ويوم راحة.',schE:'Chest & Back – Shoulders & Arms – Legs, repeat, then one rest day.',
+  why:'كل عضلة مرتين في الأسبوع بحجم عالي جداً. مناسبة لو ليك 6 شهور تمرين أو أكتر.',whyE:'Every muscle twice a week with very high volume. For 6+ months of training experience.',
+  days:{CB:{t:'صدر + ضهر',tE:'Chest + Back',ex:[['Barbell_Bench_Press_-_Medium_Grip','m'],['Pullups','m'],['Incline_Dumbbell_Press','a'],['Bent_Over_Barbell_Row','a'],['Dumbbell_Flyes','a'],['Seated_Cable_Rows','a']]},
+        SA:{t:'كتف + دراع',tE:'Shoulders + Arms',ex:[['Standing_Military_Press','m'],['Side_Lateral_Raise','a'],['Reverse_Flyes','a'],['Barbell_Curl','a'],['Close-Grip_Barbell_Bench_Press','a'],['Hammer_Curls','a'],['Triceps_Pushdown','a']]},
+        LG:{t:'رجل',tE:'Legs',ex:[['Barbell_Full_Squat','m'],['Barbell_Deadlift','m'],['Leg_Press','a'],['Lying_Leg_Curls','a'],['Standing_Calf_Raises','a'],['Cable_Crunch','c']]}}}
 };
+const sN=s=>L(s.n,s.nE),dT=d=>L(d.t,d.tE);
 
-// ================== الدورات (برنامج دائم) ==================
+// ================== الدورات ==================
 const PH={
- hyp:{n:'ضخامة',m:'4 × 8–10',a:'3 × 10–12',c:'3 × 12–15',rest:'الأساسي: دقيقتين – المساعد: 90 ثانية'},
- str:{n:'قوة',m:'4 × 5–6',a:'3 × 8–10',c:'3 × 12–15',rest:'الأساسي: 3 دقايق – المساعد: دقيقتين'},
- dl:{n:'أسبوع تخفيف',m:'2 × 8',a:'2 × 10',c:'2 × 12',rest:'راحة براحتك'}
+ hyp:{n:['ضخامة','Hypertrophy'],m:'4 × 8–10',a:'3 × 10–12',c:'3 × 12–15',rest:['الأساسي: دقيقتين – المساعد: 90 ثانية','Main lifts: 2 min – accessories: 90 s']},
+ str:{n:['قوة','Strength'],m:'4 × 5–6',a:'3 × 8–10',c:'3 × 12–15',rest:['الأساسي: 3 دقايق – المساعد: دقيقتين','Main lifts: 3 min – accessories: 2 min']},
+ dl:{n:['أسبوع تخفيف','Deload week'],m:'2 × 8',a:'2 × 10',c:'2 × 12',rest:['راحة براحتك','Rest as needed']}
 };
-const PLANK_T={hyp:'3 × 30–45 ث',str:'3 × 45–60 ث',dl:'2 × 30 ث'};
+const PLANK_T={hyp:'3 × 30–45',str:'3 × 45–60',dl:'2 × 30'};
 
-// ================== الأكل: قاعدة بيانات (قيم تقريبية لكل 100 جم) ==================
-// [id, الاسم, سعرات, بروتين, كارب, دهون, الحصة جم, اسم الحصة, النوع]
+// ================== الأكل ==================
+// [id, عربي, English, سعرات, بروتين, كارب, دهون, حصة جم, حصة عربي, حصة إنجليزي, نوع] لكل 100 جم
 const FOODS=[
- ['chk','صدر فراخ مشوي',165,31,0,3.6,150,'قطعة متوسطة','p'],['egg','بيض كامل',143,12.6,0.7,9.5,50,'بيضة','p'],['egw','بياض بيض',52,11,0.7,0.2,33,'بياض بيضة','p'],
- ['tuna','تونة مصفاة (مية)',116,26,0,1,120,'علبة','p'],['beef','لحمة قليلة الدهن مطبوخة',217,26,0,12,150,'حصة','p'],['kofta','كفتة / لحمة مفرومة',250,26,0,17,150,'حصة','p'],
- ['fish','سمك أبيض مشوي (هامور)',110,23,0,2,180,'فيليه','p'],['salm','سلمون',208,20,0,13,150,'قطعة','p'],['shrimp','جمبري مطبوخ',99,24,0.2,0.3,150,'حصة','p'],
- ['gyog','زبادي يوناني لايت',59,10,3.6,0.4,170,'علبة','p'],['cott','جبنة قريش',98,11,3.4,4.3,100,'حصة','p'],['whey','واي بروتين',400,80,8,6,30,'سكوب','p'],
- ['foul','فول مدمس',110,7.6,19,0.4,200,'طبق','p'],['lent','عدس مطبوخ',116,9,20,0.4,200,'طبق','p'],['hummus','حمص مطبوخ',164,8.9,27,2.6,150,'طبق','p'],
- ['rice','رز أبيض مطبوخ',130,2.7,28,0.3,200,'طبق','c'],['basm','رز بسمتي مطبوخ',121,3.5,25,0.4,200,'طبق','c'],['pasta','مكرونة مطبوخة',158,5.8,31,0.9,200,'طبق','c'],
- ['oats','شوفان',389,16.9,66,6.9,50,'نص كوباية','c'],['bread','عيش عربي / بلدي',260,9,53,1.5,80,'رغيف','c'],['toast','توست أسمر',247,13,41,3.4,30,'شريحة','c'],
- ['pot','بطاطس مسلوقة',87,1.9,20,0.1,200,'حبة كبيرة','c'],['swp','بطاطا حلوة',90,2,21,0.2,200,'حبة','c'],['dates','تمر',282,2.5,75,0.4,30,'3 تمرات','c'],
- ['banana','موز',89,1.1,23,0.3,120,'موزة','c'],['apple','تفاح',52,0.3,14,0.2,180,'تفاحة','c'],['orange','برتقال',47,0.9,12,0.1,150,'برتقالة','c'],
- ['salad','سلطة خضرا',20,1,4,0.2,150,'طبق','v'],['broc','بروكلي / خضار سوتيه',35,2.4,7,0.4,150,'طبق','v'],
- ['oil','زيت زيتون',884,0,0,100,10,'معلقة كبيرة','f'],['pb','زبدة فول سوداني',588,25,20,50,15,'معلقة كبيرة','f'],['almond','لوز / مكسرات',579,21,22,50,25,'حفنة','f'],
- ['avoc','أفوكادو',160,2,9,15,100,'نص حبة','f'],['feta','جبنة بيضاء / فيتا',264,14,4,21,30,'حصة','f'],['labneh','لبنة',160,6,5,13,40,'2 معلقة','f'],
- ['milk','لبن (حليب) كامل',61,3.2,4.8,3.3,250,'كوباية','d'],['milkl','لبن لايت',42,3.4,5,1,250,'كوباية','d'],['ojuice','عصير برتقال',45,0.7,10,0.2,250,'كوباية','d'],
- ['sugar','سكر',400,0,100,0,5,'معلقة صغيرة','d'],['honey','عسل',304,0.3,82,0,20,'معلقة كبيرة','d'],
- ['shaw','ساندوتش شاورما فراخ',220,12,20,10,250,'ساندوتش','m'],['burger','ساندوتش برجر',250,13,24,11,220,'ساندوتش','m'],['pizza','بيتزا',266,11,33,10,110,'شريحة كبيرة','m'],
- ['falafel','طعمية / فلافل',333,13,32,18,60,'4 حبات','m'],['koshari','كشري',160,5,28,3,350,'طبق','m'],['majbous','مجبوس / برياني فراخ',170,9,20,6,350,'طبق','m'],
- ['choco','شوكولاتة',546,5,60,31,40,'لوح صغير','m'],['chips','شيبسي',536,7,53,34,40,'كيس صغير','m']
+ ['chk','صدر فراخ مشوي','Grilled chicken breast',165,31,0,3.6,150,'قطعة متوسطة','medium piece','p'],['egg','بيض كامل','Whole egg',143,12.6,0.7,9.5,50,'بيضة','egg','p'],['egw','بياض بيض','Egg white',52,11,0.7,0.2,33,'بياض بيضة','white','p'],
+ ['tuna','تونة مصفاة (مية)','Tuna in water, drained',116,26,0,1,120,'علبة','can','p'],['beef','لحمة قليلة الدهن مطبوخة','Lean beef, cooked',217,26,0,12,150,'حصة','serving','p'],['kofta','كفتة / لحمة مفرومة','Kofta / minced beef',250,26,0,17,150,'حصة','serving','p'],
+ ['fish','سمك أبيض مشوي (هامور)','Grilled white fish (hammour)',110,23,0,2,180,'فيليه','fillet','p'],['salm','سلمون','Salmon',208,20,0,13,150,'قطعة','piece','p'],['shrimp','جمبري مطبوخ','Shrimp, cooked',99,24,0.2,0.3,150,'حصة','serving','p'],
+ ['gyog','زبادي يوناني لايت','Greek yogurt, light',59,10,3.6,0.4,170,'علبة','cup','p'],['cott','جبنة قريش','Cottage cheese',98,11,3.4,4.3,100,'حصة','serving','p'],['whey','واي بروتين','Whey protein',400,80,8,6,30,'سكوب','scoop','p'],
+ ['foul','فول مدمس','Foul medames',110,7.6,19,0.4,200,'طبق','bowl','p'],['lent','عدس مطبوخ','Lentils, cooked',116,9,20,0.4,200,'طبق','bowl','p'],['hummus','حمص مطبوخ','Chickpeas, cooked',164,8.9,27,2.6,150,'طبق','bowl','p'],
+ ['rice','رز أبيض مطبوخ','White rice, cooked',130,2.7,28,0.3,200,'طبق','plate','c'],['basm','رز بسمتي مطبوخ','Basmati rice, cooked',121,3.5,25,0.4,200,'طبق','plate','c'],['pasta','مكرونة مطبوخة','Pasta, cooked',158,5.8,31,0.9,200,'طبق','plate','c'],
+ ['oats','شوفان','Oats',389,16.9,66,6.9,50,'نص كوباية','half cup','c'],['bread','عيش عربي / بلدي','Arabic bread',260,9,53,1.5,80,'رغيف','loaf','c'],['toast','توست أسمر','Brown toast',247,13,41,3.4,30,'شريحة','slice','c'],
+ ['pot','بطاطس مسلوقة','Boiled potato',87,1.9,20,0.1,200,'حبة كبيرة','large','c'],['swp','بطاطا حلوة','Sweet potato',90,2,21,0.2,200,'حبة','one','c'],['dates','تمر','Dates',282,2.5,75,0.4,30,'3 تمرات','3 dates','c'],
+ ['banana','موز','Banana',89,1.1,23,0.3,120,'موزة','banana','c'],['apple','تفاح','Apple',52,0.3,14,0.2,180,'تفاحة','apple','c'],['orange','برتقال','Orange',47,0.9,12,0.1,150,'برتقالة','orange','c'],
+ ['salad','سلطة خضرا','Green salad',20,1,4,0.2,150,'طبق','bowl','v'],['broc','بروكلي / خضار سوتيه','Broccoli / sautéed veg',35,2.4,7,0.4,150,'طبق','bowl','v'],
+ ['oil','زيت زيتون','Olive oil',884,0,0,100,10,'معلقة كبيرة','tbsp','f'],['pb','زبدة فول سوداني','Peanut butter',588,25,20,50,15,'معلقة كبيرة','tbsp','f'],['almond','لوز / مكسرات','Almonds / nuts',579,21,22,50,25,'حفنة','handful','f'],
+ ['avoc','أفوكادو','Avocado',160,2,9,15,100,'نص حبة','half','f'],['feta','جبنة بيضاء / فيتا','White cheese / feta',264,14,4,21,30,'حصة','serving','f'],['labneh','لبنة','Labneh',160,6,5,13,40,'2 معلقة','2 tbsp','f'],
+ ['milk','لبن (حليب) كامل','Whole milk',61,3.2,4.8,3.3,250,'كوباية','cup','d'],['milkl','لبن لايت','Low-fat milk',42,3.4,5,1,250,'كوباية','cup','d'],['ojuice','عصير برتقال','Orange juice',45,0.7,10,0.2,250,'كوباية','cup','d'],
+ ['sugar','سكر','Sugar',400,0,100,0,5,'معلقة صغيرة','tsp','d'],['honey','عسل','Honey',304,0.3,82,0,20,'معلقة كبيرة','tbsp','d'],
+ ['shaw','ساندوتش شاورما فراخ','Chicken shawarma wrap',220,12,20,10,250,'ساندوتش','wrap','m'],['burger','ساندوتش برجر','Burger',250,13,24,11,220,'ساندوتش','burger','m'],['pizza','بيتزا','Pizza',266,11,33,10,110,'شريحة كبيرة','large slice','m'],
+ ['falafel','طعمية / فلافل','Falafel',333,13,32,18,60,'4 حبات','4 pieces','m'],['koshari','كشري','Koshari',160,5,28,3,350,'طبق','plate','m'],['majbous','مجبوس / برياني فراخ','Chicken machboos / biryani',170,9,20,6,350,'طبق','plate','m'],
+ ['choco','شوكولاتة','Chocolate',546,5,60,31,40,'لوح صغير','small bar','m'],['chips','شيبسي','Potato chips',536,7,53,34,40,'كيس صغير','small bag','m']
 ];
-const FD=Object.fromEntries(FOODS.map(f=>[f[0],{id:f[0],n:f[1],k:f[2],p:f[3],c:f[4],f:f[5],g:f[6],u:f[7],t:f[8]}]));
+const FD=Object.fromEntries(FOODS.map(f=>[f[0],{id:f[0],n:f[1],nE:f[2],k:f[3],p:f[4],c:f[5],f:f[6],g:f[7],u:f[8],uE:f[9],t:f[10]}]));
+const fN=f=>DB.lang=='en'?(f.nE||f.n):f.n;
 
-// ================== الحالة (بروفايلات متعددة) ==================
+// ================== الحالة ==================
 const KEY='gym_v3';
 const dstr=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>dstr(new Date());
 const pdate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
 const ddiff=(a,b)=>Math.round((pdate(b)-pdate(a))/864e5);
-let DB={cur:null,tab:'train',P:{}};
+let DB={cur:null,tab:'train',P:{},lang:null,gkey:''};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.P)DB=Object.assign(DB,s)}catch(e){}
+if(!DB.lang)DB.lang=((navigator.language||'ar').toLowerCase().startsWith('ar'))?'ar':'en';
 function save(){try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}}
 const U=()=>DB.P[DB.cur];
 let fdate=today();
@@ -381,29 +454,23 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const r10=x=>Math.round(x/10)*10;
 
 // ================== الحسابات ==================
-const GOALS={cut:'تنشيف (حرق دهون)',bulk:'تضخيم (زيادة عضل)',recomp:'تنشيف وبناء عضل مع بعض',fit:'لياقة وصحة'};
-const ACTS={'1.375':'قليل (شغل مكتب)','1.55':'متوسط','1.725':'عالي (شغل فيه حركة)'};
-const LVLS={beg:'مبتدئ',mid:'متوسط',adv:'متقدم'};
+const GOALS={cut:['تنشيف (حرق دهون)','Cut (lose fat)'],bulk:['تضخيم (زيادة عضل)','Bulk (gain muscle)'],recomp:['تنشيف وبناء عضل مع بعض','Recomp (lose fat + build muscle)'],fit:['لياقة وصحة','Fitness & health']};
+const ACTS={'1.375':['قليل (شغل مكتب)','Low (desk job)'],'1.55':['متوسط','Moderate'],'1.725':['عالي (شغل فيه حركة)','High (active job)']};
+const LVLS={beg:['مبتدئ','Beginner'],mid:['متوسط','Intermediate'],adv:['متقدم','Advanced']};
+const pick2=a=>L(a[0],a[1]);
 function calc(p){
- const bmr=10*p.w+6.25*p.h-5*p.age+(p.sex=='m'?5:-161),tdee=bmr*p.act;
- const bmi=p.w/((p.h/100)**2);
- let kcal=r10(tdee*{cut:0.8,bulk:1.1,recomp:0.9,fit:1}[p.goal]+(p.adj||0));
- kcal=Math.max(kcal,p.sex=='m'?1500:1200);
- const refW=bmi>30?25*(p.h/100)**2:p.w;
- const P=Math.round(refW*{cut:2,recomp:2,bulk:1.8,fit:1.6}[p.goal]);
+ const bmr=10*p.w+6.25*p.h-5*p.age+(p.sex=='m'?5:-161),tdee=bmr*p.act,bmi=p.w/((p.h/100)**2);
+ let kcal=r10(tdee*{cut:0.8,bulk:1.1,recomp:0.9,fit:1}[p.goal]+(p.adj||0));kcal=Math.max(kcal,p.sex=='m'?1500:1200);
+ const refW=bmi>30?25*(p.h/100)**2:p.w,P=Math.round(refW*{cut:2,recomp:2,bulk:1.8,fit:1.6}[p.goal]);
  const F=Math.round(kcal*0.25/9),C=Math.max(50,Math.round((kcal-P*4-F*9)/4));
  return{bmr:Math.round(bmr),tdee:r10(tdee),kcal,P,F,C,bmi:bmi.toFixed(1),water:(p.w*0.035+0.5).toFixed(1)};
 }
-function recSplit(p){
- const d=+p.days;if(d<=2)return'fb';if(d==3)return p.lvl=='beg'?'fb':'ppl';if(d==4)return'ul';
- if(d==5)return p.lvl=='beg'?'ul':'bro';return p.lvl=='adv'?'arn':'ppl';
-}
+function recSplit(p){const d=+p.days;if(d<=2)return'fb';if(d==3)return p.lvl=='beg'?'fb':'ppl';if(d==4)return'ul';if(d==5)return p.lvl=='beg'?'ul':'bro';return p.lvl=='adv'?'arn':'ppl'}
 
 // ================== التدريب ==================
 function weekNo(){const p=U();if(!p.start)return 1;return Math.max(1,Math.floor(ddiff(p.start,today())/7)+1+(p.wkAdj||0))}
-function cycle(){const w=weekNo(),c=Math.floor((w-1)/6)+1,wi=(w-1)%6+1;const ph=wi==6?'dl':(c%2?'hyp':'str');return{w,c,wi,ph}}
-function scheme(id,type){const ph=cycle().ph;if(id=='Plank')return PLANK_T[ph];
- if(U().goal=='cut'&&ph!='dl'&&type=='a')return '3 × 12–15';return PH[ph][type]}
+function cycle(){const w=weekNo(),c=Math.floor((w-1)/6)+1,wi=(w-1)%6+1;return{w,c,wi,ph:wi==6?'dl':(c%2?'hyp':'str')}}
+function scheme(id,type){const ph=cycle().ph;if(id=='Plank')return PLANK_T[ph]+L(' ث',' s');if(U().goal=='cut'&&ph!='dl'&&type=='a')return '3 × 12–15';return PH[ph][type]}
 const img=(id,i)=>`img/${id}/${i}.jpg`;
 const pics=id=>`<img src="${img(id,0)}" alt="" loading="lazy"><img src="${img(id,1)}" alt="" loading="lazy">`;
 const yt=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
@@ -411,183 +478,306 @@ const slotKey=(sp,d,i)=>sp+'.'+d+'.'+i;
 const curEx=(sp,d,i)=>U().swaps[slotKey(sp,d,i)]||SPL[sp].days[d].ex[i][0];
 
 // ================== الواجهة ==================
+function applyStatic(){
+ document.documentElement.lang=DB.lang;document.documentElement.dir=DB.lang=='en'?'ltr':'rtl';
+ document.getElementById('sub').textContent=L('تمرين وأكل على مقاسك','Training & nutrition made for you');
+ document.getElementById('credit').innerHTML=L('صور التمارين من <a href="https://github.com/yuhonas/free-exercise-db" target="_blank">Free Exercise DB</a> (ملكية عامة) · الفيديوهات بتفتح على يوتيوب','Exercise images from <a href="https://github.com/yuhonas/free-exercise-db" target="_blank">Free Exercise DB</a> (public domain) · Videos open on YouTube');
+ if(!tI)document.getElementById('tbtn').textContent=L('⏱ راحة 2:00','⏱ Rest 2:00');
+}
+function setLang(l){DB.lang=l;save();render()}
 function renderTabs(){
- const p=U();document.getElementById('who').innerHTML=p?`<button class="who" onclick="openProfiles()">👤 ${esc(p.name)} ▾</button>`:'';
- if(!p){document.getElementById('tabs').innerHTML='';return}
- const t=[['train','💪 التمرين'],['food','🍽 الأكل'],['prog','📈 تقدمي'],['plans','📋 البرامج'],['tips','💡 نصايح']];
+ const p=U();document.getElementById('who').innerHTML=`<button class="lang" onclick="setLang('${DB.lang=='en'?'ar':'en'}')">${DB.lang=='en'?'ع':'EN'}</button>`+(p?`<button class="who" onclick="openProfiles()">👤 ${esc(p.name)} ▾</button>`:'');
+ if(!p||DB.tab=='new'){document.getElementById('tabs').innerHTML='';return}
+ const t=[['train','💪 '+L('التمرين','Workout')],['food','🍽 '+L('الأكل','Food')],['prog','📈 '+L('تقدمي','Progress')],['plans','📋 '+L('البرامج','Programs')],['tips','💡 '+L('نصايح','Tips')]];
  document.getElementById('tabs').innerHTML=t.map(([k,l])=>`<button class="tab ${DB.tab==k?'on':''}" onclick="DB.tab='${k}';save();render();scrollTo(0,0)">${l}</button>`).join('');
 }
 function render(){
+ applyStatic();
  if(!U()&&Object.keys(DB.P).length)DB.cur=Object.keys(DB.P)[0];
- if(DB.tab=='new'){renderTabs();document.getElementById('view').innerHTML=setupHTML(null);return}
  renderTabs();const v=document.getElementById('view');
- if(!U()||DB.tab=='setup'){v.innerHTML=setupHTML(DB.tab=='setup'&&U()?U():null);return}
+ if(DB.tab=='new'||!U()){v.innerHTML=setupHTML(null);return}
+ if(DB.tab=='setup'){v.innerHTML=setupHTML(U());return}
  autoAdjust(U());
- v.innerHTML={tips:tipsHTML,plans:plansHTML,food:foodHTML,prog:progHTML,train:trainHTML}[DB.tab]?.()||trainHTML();
+ v.innerHTML=({tips:tipsHTML,plans:plansHTML,food:foodHTML,prog:progHTML,train:trainHTML}[DB.tab]||trainHTML)();
  if(DB.tab=='prog')drawChart();
 }
 
 // ---------- البروفايل ----------
 function setupHTML(p){
- const r=(nm,opts,val)=>`<div class="rg">${Object.entries(opts).map(([k,l])=>`<label><input type="radio" name="${nm}" value="${k}" ${String(val)==k?'checked':''}><span>${l}</span></label>`).join('')}</div>`;
+ const r=(nm,opts,val)=>`<div class="rg">${Object.entries(opts).map(([k,l])=>`<label><input type="radio" name="${nm}" value="${k}" ${String(val)==k?'checked':''}><span>${Array.isArray(l)?pick2(l):l}</span></label>`).join('')}</div>`;
  const q=p||{sex:'m',act:'1.55',goal:'cut',lvl:'beg',days:'3',meals:'4'};
- return `<div class="page"><div class="hero"><div class="hi">${p?'عدّل بياناتك':'أهلاً بيك 👋'}</div><div class="hs">املا بياناتك، والبرنامج هيحسبلك أكلك ويختارلك التمرين المناسب. كل بياناتك بتتحفظ على جهازك بس.</div></div>
+ return `<div class="page"><div class="hero"><div class="hi">${p?L('عدّل بياناتك','Edit your details'):L('أهلاً بيك 👋','Welcome 👋')}</div><div class="hs">${L('املا بياناتك، والبرنامج هيحسبلك أكلك ويختارلك التمرين المناسب. كل بياناتك بتتحفظ على جهازك بس.','Fill in your details and the app will calculate your nutrition and pick the right training plan. Everything is stored on your device only.')}</div></div>
  <form id="sf" onsubmit="event.preventDefault();saveProfile(${p?`'${DB.cur}'`:'null'})">
-  <div class="fl"><label>الاسم</label><input name="name" required maxlength="20" value="${esc(q.name||'')}" placeholder="اسمك"></div>
-  <div class="fl"><label>النوع</label>${r('sex',{m:'ذكر',f:'أنثى'},q.sex)}</div>
-  <div class="g3"><div class="fl"><label>السن</label><input name="age" type="number" inputmode="numeric" required min="14" max="80" value="${q.age||''}"></div>
-   <div class="fl"><label>الوزن (كجم)</label><input name="w" type="number" inputmode="decimal" step="0.1" required min="35" max="250" value="${q.w||''}"></div>
-   <div class="fl"><label>الطول (سم)</label><input name="h" type="number" inputmode="numeric" required min="130" max="220" value="${q.h||''}"></div></div>
-  <div class="fl"><label>هدفك</label>${r('goal',GOALS,q.goal)}</div>
-  <div class="fl"><label>حركتك اليومية برة الجيم</label>${r('act',ACTS,q.act)}</div>
-  <div class="fl"><label>مستواك في التمرين</label>${r('lvl',LVLS,q.lvl)}</div>
-  <div class="fl"><label>كام يوم تقدر تتمرن في الأسبوع؟</label>${r('days',{2:'2',3:'3',4:'4',5:'5',6:'6'},q.days)}</div>
-  <div class="fl"><label>كام وجبة في اليوم؟</label>${r('meals',{3:'3',4:'4',5:'5'},q.meals)}</div>
-  <button class="btn" type="submit">${p?'احفظ التعديلات':'اعمل خطتي 🚀'}</button>
-  ${p||Object.keys(DB.P).length?`<button class="btn ghost" type="button" onclick="DB.tab='train';render()">إلغاء</button>`:''}
+  <div class="fl"><label>${L('الاسم','Name')}</label><input name="name" required maxlength="20" value="${esc(q.name||'')}"></div>
+  <div class="fl"><label>${L('النوع','Sex')}</label>${r('sex',{m:['ذكر','Male'],f:['أنثى','Female']},q.sex)}</div>
+  <div class="g3"><div class="fl"><label>${L('السن','Age')}</label><input name="age" type="number" inputmode="numeric" required min="14" max="80" value="${q.age||''}"></div>
+   <div class="fl"><label>${L('الوزن (كجم)','Weight (kg)')}</label><input name="w" type="number" inputmode="decimal" step="0.1" required min="35" max="250" value="${q.w||''}"></div>
+   <div class="fl"><label>${L('الطول (سم)','Height (cm)')}</label><input name="h" type="number" inputmode="numeric" required min="130" max="220" value="${q.h||''}"></div></div>
+  <div class="fl"><label>${L('هدفك','Your goal')}</label>${r('goal',GOALS,q.goal)}</div>
+  <div class="fl"><label>${L('حركتك اليومية برة الجيم','Daily activity outside the gym')}</label>${r('act',ACTS,q.act)}</div>
+  <div class="fl"><label>${L('مستواك في التمرين','Training level')}</label>${r('lvl',LVLS,q.lvl)}</div>
+  <div class="fl"><label>${L('كام يوم تقدر تتمرن في الأسبوع؟','Training days per week')}</label>${r('days',{2:'2',3:'3',4:'4',5:'5',6:'6'},q.days)}</div>
+  <div class="fl"><label>${L('كام وجبة في اليوم؟','Meals per day')}</label>${r('meals',{3:'3',4:'4',5:'5'},q.meals)}</div>
+  <button class="btn" type="submit">${p?L('احفظ التعديلات','Save changes'):L('اعمل خطتي 🚀','Build my plan 🚀')}</button>
+  ${p||Object.keys(DB.P).length?`<button class="btn ghost" type="button" onclick="DB.tab='train';render()">${L('إلغاء','Cancel')}</button>`:''}
  </form></div>`;
 }
 function saveProfile(id){
  const f=Object.fromEntries(new FormData(document.getElementById('sf')));
  const d={name:f.name.trim(),sex:f.sex,age:+f.age,w:+f.w,h:+f.h,goal:f.goal,act:+f.act,lvl:f.lvl,days:f.days,meals:+f.meals};
- if(id&&DB.P[id]){const p=DB.P[id],re=p.days!=d.days||p.lvl!=d.lvl;Object.assign(p,d);if(re)p.split=recSplit(p);
-  if(!p.wlog.length||p.wlog[p.wlog.length-1].w!=d.w)logWeight(p,d.w);}
- else{id='u'+Date.now();DB.P[id]=Object.assign(d,{split:null,start:today(),wkAdj:0,day:{},swaps:{},hist:{},done:{},food:{},wlog:[],adj:0,adjWk:-1,adjMsg:'',custom:[],seed:0});
-  DB.P[id].split=recSplit(DB.P[id]);logWeight(DB.P[id],d.w);DB.welcome=1}
+ if(id&&DB.P[id]){const p=DB.P[id],re=p.days!=d.days||p.lvl!=d.lvl;Object.assign(p,d);if(re)p.split=recSplit(p);if(!p.wlog.length||p.wlog[p.wlog.length-1].w!=d.w)logWeight(p,d.w)}
+ else{id='u'+Date.now();DB.P[id]=Object.assign(d,{split:null,start:today(),wkAdj:0,day:{},swaps:{},hist:{},done:{},food:{},wlog:[],adj:0,adjWk:-1,adjMsg:'',custom:[],seed:0});DB.P[id].split=recSplit(DB.P[id]);logWeight(DB.P[id],d.w);DB.welcome=1}
  DB.cur=id;DB.tab=DB.welcome?'prog':'train';save();render();scrollTo(0,0);
 }
 function openProfiles(){
  const ids=Object.keys(DB.P);
- openSheet(`<div class="dt"><h2>البروفايلات</h2><div class="mut">كل شخص ليه خطته وأكله وأوزانه لوحده.</div>
- ${ids.map(i=>`<div class="alt-item ${i==DB.cur?'cur':''}" onclick="DB.cur='${i}';DB.tab='train';save();closeSheet();render()"><div class="av">${esc(DB.P[i].name.slice(0,1))}</div><div class="meta"><div class="nm">${esc(DB.P[i].name)}</div><div class="mut">${GOALS[DB.P[i].goal]} · ${SPL[DB.P[i].split].n}</div></div>${i==DB.cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}
- <button class="btn" onclick="closeSheet();DB.tab='setup';render()">✏️ عدّل بياناتي</button>
- <button class="btn ghost" onclick="closeSheet();DB.tab='new';render();scrollTo(0,0)">➕ بروفايل جديد لشخص تاني</button>
- <div class="sec"><h3>💾 نسخة احتياطية</h3><p class="mut" style="margin:0 0 8px">انسخ الكود واحفظه (في الواتساب أو الملاحظات مثلاً). ولو غيّرت الموبايل، الصقه هنا وكل بياناتك هترجع.</p>
-  <button class="btn ghost" onclick="copyBackup(this)">📋 انسخ كود البروفايل</button>
-  <textarea id="rb" placeholder="الصق الكود هنا للاسترجاع"></textarea><button class="btn ghost" onclick="restore()">📥 استرجع</button></div>
- ${ids.length>1?`<button class="btn danger" onclick="delProfile(this)">🗑 امسح بروفايل ${esc(U().name)}</button>`:''}</div>`);
+ openSheet(`<div class="dt"><h2>${L('البروفايلات','Profiles')}</h2><div class="mut">${L('كل شخص ليه خطته وأكله وأوزانه لوحده.','Each person has their own plan, food and lifts.')}</div>
+ ${ids.map(i=>`<div class="alt-item ${i==DB.cur?'cur':''}" onclick="DB.cur='${i}';DB.tab='train';save();closeSheet();render()"><div class="av">${esc(DB.P[i].name.slice(0,1))}</div><div class="meta"><div class="nm">${esc(DB.P[i].name)}</div><div class="mut">${pick2(GOALS[DB.P[i].goal])} · ${sN(SPL[DB.P[i].split])}</div></div>${i==DB.cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}
+ <button class="btn" onclick="closeSheet();DB.tab='setup';render()">✏️ ${L('عدّل بياناتي','Edit my details')}</button>
+ <button class="btn ghost" onclick="closeSheet();DB.tab='new';render();scrollTo(0,0)">➕ ${L('بروفايل جديد لشخص تاني','New profile for someone else')}</button>
+ <div class="sec"><h3>🔑 ${L('مفتاح Gemini (للتعرف على الأكل من الصور)','Gemini key (for food photo recognition)')}</h3>
+  <p class="mut" style="margin:0 0 8px;line-height:1.7">${L('مجاني. افتح الرابط ده، سجّل بحساب جوجل، واضغط <b>Create API key</b>، وبعدين انسخ المفتاح والصقه هنا. المفتاح بيتحفظ على جهازك بس.','Free. Open the link, sign in with Google, tap <b>Create API key</b>, copy it and paste it here. It is stored on this device only.')}<br><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--acc2)">aistudio.google.com/apikey</a></p>
+  <input id="gk" class="inp" placeholder="AIza..." value="${esc(DB.gkey||'')}" style="direction:ltr"><button class="btn ghost" onclick="DB.gkey=document.getElementById('gk').value.trim();save();this.textContent='✅ ${L('اتحفظ','Saved')}'">${L('احفظ المفتاح','Save key')}</button></div>
+ <div class="sec"><h3>💾 ${L('نسخة احتياطية','Backup')}</h3><p class="mut" style="margin:0 0 8px">${L('انسخ الكود واحفظه في الواتساب أو الملاحظات. ولو غيّرت الموبايل أو الرابط، الصقه هنا وكل بياناتك هترجع.','Copy the code and keep it (WhatsApp, notes…). On a new phone or link, paste it here to restore everything.')}</p>
+  <button class="btn ghost" onclick="copyBackup(this)">📋 ${L('انسخ كود البروفايل','Copy profile code')}</button>
+  <textarea id="rb" placeholder="${L('الصق الكود هنا للاسترجاع','Paste a code here to restore')}"></textarea><button class="btn ghost" onclick="restore()">📥 ${L('استرجع','Restore')}</button></div>
+ ${ids.length>1?`<button class="btn danger" onclick="delProfile(this)">🗑 ${L('امسح بروفايل','Delete profile')} ${esc(U().name)}</button>`:''}</div>`);
 }
 function copyBackup(b){const t=btoa(unescape(encodeURIComponent(JSON.stringify(U()))));
- navigator.clipboard.writeText(t).then(()=>b.textContent='✅ اتنسخ',()=>{document.getElementById('rb').value=t;b.textContent='الكود ظهر تحت، انسخه يدوي'})}
-function restore(){try{const p=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rb').value.trim()))));if(!p.name||!p.split)throw 0;const id='u'+Date.now();DB.P[id]=p;DB.cur=id;save();closeSheet();render()}catch(e){document.getElementById('rb').value='';document.getElementById('rb').placeholder='❌ الكود مش صحيح'}}
-function delProfile(b){if(!b.dataset.c){b.dataset.c=1;b.textContent='متأكد؟ كل بياناته هتتمسح. دوس تاني';return}delete DB.P[DB.cur];DB.cur=Object.keys(DB.P)[0];save();closeSheet();render()}
+ navigator.clipboard.writeText(t).then(()=>b.textContent='✅ '+L('اتنسخ','Copied'),()=>{document.getElementById('rb').value=t;b.textContent=L('الكود ظهر تحت، انسخه يدوي','The code is below, copy it manually')})}
+function restore(){try{const p=JSON.parse(decodeURIComponent(escape(atob(document.getElementById('rb').value.trim()))));if(!p.name||!p.split)throw 0;const id='u'+Date.now();DB.P[id]=p;DB.cur=id;DB.tab='train';save();closeSheet();render()}catch(e){const r=document.getElementById('rb');r.value='';r.placeholder='❌ '+L('الكود مش صحيح','Invalid code')}}
+function delProfile(b){if(!b.dataset.c){b.dataset.c=1;b.textContent=L('متأكد؟ كل بياناته هتتمسح. دوس تاني','Sure? All data will be deleted. Tap again');return}delete DB.P[DB.cur];DB.cur=Object.keys(DB.P)[0];save();closeSheet();render()}
 
 // ---------- التمرين ----------
 function trainHTML(){
  const p=U(),sp=p.split,P=SPL[sp],keys=Object.keys(P.days);
  if(!p.day[sp]||!P.days[p.day[sp]])p.day[sp]=keys[0];
  const d=p.day[sp],cy=cycle(),ph=PH[cy.ph];
- let h=`<div class="cyc ${cy.ph}"><div><b>${P.n}</b> · الدورة ${cy.c} · أسبوع ${cy.wi} من 6</div><div class="phn">مرحلة: ${ph.n}</div>
-  <div class="wk"><button onclick="adjW(-1)">−</button><span>الأسبوع ${cy.w}</span><button onclick="adjW(1)">+</button></div></div>`;
- if(cy.ph=='dl')h+=`<div class="info">🌙 <b>أسبوع تخفيف:</b> استخدم حوالي 60% من أوزانك المعتادة. جسمك محتاج يرتاح عشان يكمّل الدورة الجاية أقوى.</div>`;
- h+=`<div class="days">${keys.map(k=>`<button class="day ${k==d?'on':''}" onclick="U().day['${sp}']='${k}';save();render()">${P.days[k].t}</button>`).join('')}</div>`;
- h+=`<div class="info">📅 ${P.sch}<br>⏱ <b>الراحة:</b> ${ph.rest}<br>🔥 <b>التسخين:</b> 5 دقايق كارديو + تحريك مفاصل + سِت خفيف.${p.goal=='cut'||p.goal=='recomp'?'<br>🏃 <b>كارديو بعد التمرين:</b> 20–25 دقيقة مشاية مايلة.':''}</div><div class="list">`;
+ let h=`<div class="cyc ${cy.ph}"><div><b>${sN(P)}</b> · ${L('الدورة','Cycle')} ${cy.c} · ${L('أسبوع','week')} ${cy.wi} ${L('من','of')} 6</div><div class="phn">${L('مرحلة','Phase')}: ${pick2(ph.n)}</div>
+  <div class="wk"><button onclick="adjW(-1)">−</button><span>${L('الأسبوع','Week')} ${cy.w}</span><button onclick="adjW(1)">+</button></div></div>`;
+ if(cy.ph=='dl')h+=`<div class="info">🌙 ${L('<b>أسبوع تخفيف:</b> استخدم حوالي 60% من أوزانك المعتادة. جسمك محتاج يرتاح عشان يكمّل الدورة الجاية أقوى.','<b>Deload week:</b> use about 60% of your usual weights so you recover and come back stronger.')}</div>`;
+ h+=`<div class="days">${keys.map(k=>`<button class="day ${k==d?'on':''}" onclick="U().day['${sp}']='${k}';save();render()">${dT(P.days[k])}</button>`).join('')}</div>`;
+ h+=`<div class="info">📅 ${L(P.sch,P.schE)}<br>⏱ <b>${L('الراحة','Rest')}:</b> ${pick2(ph.rest)}<br>🔥 <b>${L('التسخين','Warm-up')}:</b> ${L('5 دقايق كارديو + تحريك مفاصل + سِت خفيف.','5 min cardio + joint mobility + a light set.')}${p.goal=='cut'||p.goal=='recomp'?`<br>🏃 <b>${L('كارديو بعد التمرين','Cardio after training')}:</b> ${L('20–25 دقيقة مشاية مايلة.','20–25 min incline walk.')}`:''}</div><div class="list">`;
  P.days[d].ex.forEach((e,i)=>{
-  const id=curEx(sp,d,i),x=EX[id],k=slotKey(sp,d,i),dn=p.done[today()+'|'+k];
+  const id=curEx(sp,d,i),k=slotKey(sp,d,i),dn=p.done[today()+'|'+k];
   h+=`<div class="ex ${dn?'done':''}" onclick="openEx('${sp}','${d}',${i})"><div class="num">${i+1}</div><div class="thumb">${pics(id)}</div>
-   <div class="meta"><div class="nm">${x.n}</div><div class="en">${x.en}</div><span class="sr">${scheme(id,e[1])}</span>${e[1]=='m'?'<span class="tg">أساسي</span>':''}</div>
-   <button class="swap" onclick="event.stopPropagation();openSwap('${sp}','${d}',${i})" aria-label="بدّل">🔁</button></div>`;
+   <div class="meta"><div class="nm">${exN(id)}</div>${DB.lang=='ar'?`<div class="en">${EX[id].en}</div>`:''}<span class="sr">${scheme(id,e[1])}</span>${e[1]=='m'?`<span class="tg">${L('أساسي','Main')}</span>`:''}</div>
+   <button class="swap" onclick="event.stopPropagation();openSwap('${sp}','${d}',${i})" aria-label="swap">🔁</button></div>`;
  });
  return h+'</div>';
 }
 function adjW(n){const p=U();p.wkAdj=(p.wkAdj||0)+n;if(weekNo()<1)p.wkAdj-=n;save();render()}
 function plansHTML(){
  const p=U(),rec=recSplit(p);
- let h=`<div class="page"><div class="info" style="margin:4px 0 12px">البرنامج <b>دائم</b>، ماشي في دورات كل واحدة 6 أسابيع: 5 أسابيع بتزوّد فيهم + أسبوع تخفيف. والدورات بتتبدل لوحدها بين <b>ضخامة</b> و<b>قوة</b>. علامة ⭐ معناها البرنامج المقترح ليك حسب بياناتك.</div>`;
+ let h=`<div class="page"><div class="info" style="margin:4px 0 12px">${L('البرنامج <b>دائم</b>، ماشي في دورات كل واحدة 6 أسابيع: 5 أسابيع بتزوّد فيهم + أسبوع تخفيف. والدورات بتتبدل لوحدها بين <b>ضخامة</b> و<b>قوة</b>. علامة ⭐ معناها البرنامج المقترح ليك.','The program is <b>ongoing</b>: 6-week cycles (5 progression weeks + 1 deload) that automatically alternate between <b>hypertrophy</b> and <b>strength</b>. ⭐ marks the program recommended for you.')}</div>`;
  for(const [k,s] of Object.entries(SPL)){
-  h+=`<div class="plan ${p.split==k?'cur':''}"><div class="ph"><div><div class="pn">${s.n} ${k==rec?'⭐':''}</div><div class="pm">${s.dw} في الأسبوع · ${s.lv}</div></div>${p.split==k?'<span class="badge">الحالي</span>':''}</div>
-  <p>${s.why}</p><p class="pd">${Object.values(s.days).map(x=>x.t).join(' · ')}</p>
-  ${p.split==k?'':`<button class="btn" onclick="U().split='${k}';DB.tab='train';save();render();scrollTo(0,0)">اختار البرنامج ده</button>`}</div>`;
+  h+=`<div class="plan ${p.split==k?'cur':''}"><div class="ph"><div><div class="pn">${sN(s)} ${k==rec?'⭐':''}</div><div class="pm">${L(s.dw,s.dwE)} ${L('في الأسبوع','per week')} · ${L(s.lv,s.lvE)}</div></div>${p.split==k?`<span class="badge">${L('الحالي','Current')}</span>`:''}</div>
+  <p>${L(s.why,s.whyE)}</p><p class="pd">${Object.values(s.days).map(dT).join(' · ')}</p>
+  ${p.split==k?'':`<button class="btn" onclick="U().split='${k}';DB.tab='train';save();render();scrollTo(0,0)">${L('اختار البرنامج ده','Choose this program')}</button>`}</div>`;
  }
- return h+`<button class="btn ghost" onclick="if(this.dataset.c){U().start=today();U().wkAdj=0;save();render()}else{this.dataset.c=1;this.textContent='متأكد؟ دوس تاني'}">ابدأ الدورات من الأول (الأسبوع 1)</button></div>`;
+ return h+`<button class="btn ghost" onclick="if(this.dataset.c){U().start=today();U().wkAdj=0;save();render()}else{this.dataset.c=1;this.textContent='${L('متأكد؟ دوس تاني','Sure? Tap again')}'}">${L('ابدأ الدورات من الأول (الأسبوع 1)','Restart cycles (week 1)')}</button></div>`;
 }
 function openSheet(h){const s=document.getElementById('sheet');s.innerHTML='<div class="handle"></div><button class="close" onclick="closeSheet()">✕</button>'+h;s.scrollTop=0;s.classList.add('open');document.getElementById('bg').classList.add('open')}
 function closeSheet(){document.getElementById('sheet').classList.remove('open');document.getElementById('bg').classList.remove('open')}
 function lastSession(id){const H=(U().hist[id]||[]).filter(s=>s.d!=today()&&s.sets.some(x=>x&&x.w));return H[H.length-1]}
 function advice(id,sr){
- const L=lastSession(id);if(!L)return '<div class="adv">أول مرة؟ ابدأ بوزن خفيف واتعلم الحركة، وسجّل أوزانك تحت.</div>';
- const top=parseInt((sr.match(/(\d+)(?!.*\d)/)||[])[1]);
- const S=L.sets.filter(x=>x&&x.w),all=S.every(x=>parseInt(x.r)>=top);
- return `<div class="adv"><b>آخر مرة (${esc(L.d)}):</b> ${S.map(x=>`${esc(x.w)}×${esc(x.r||'?')}`).join('  ·  ')}<br>${cycle().ph=='dl'?'🌙 أسبوع تخفيف: خليك على حوالي 60% من الوزن ده.':all?'🔼 <b>كمّلت كل العدات، زوّد الوزن</b> (2.5 كجم في الرجل، و1–2 كجم في الباقي).':'➡️ خليك على نفس الوزن وحاول تزوّد عدة أو اتنين.'}</div>`;
+ const Ls=lastSession(id);if(!Ls)return `<div class="adv">${L('أول مرة؟ ابدأ بوزن خفيف واتعلم الحركة، وسجّل أوزانك تحت.','First time? Start light, learn the movement and log your sets below.')}</div>`;
+ const top=parseInt((sr.match(/(\d+)(?!.*\d)/)||[])[1]),S=Ls.sets.filter(x=>x&&x.w),all=S.every(x=>parseInt(x.r)>=top);
+ return `<div class="adv"><b>${L('آخر مرة','Last time')} (${esc(Ls.d)}):</b> <span class="ltr">${S.map(x=>`${esc(x.w)}×${esc(x.r||'?')}`).join('  ·  ')}</span><br>${cycle().ph=='dl'?'🌙 '+L('أسبوع تخفيف: خليك على حوالي 60% من الوزن ده.','Deload: use ~60% of that weight.'):all?'🔼 <b>'+L('كمّلت كل العدات، زوّد الوزن','You hit all reps, add weight')+'</b> '+L('(2.5 كجم في الرجل، و1–2 كجم في الباقي).','(+2.5 kg legs, +1–2 kg upper body).'):'➡️ '+L('خليك على نفس الوزن وحاول تزوّد عدة أو اتنين.','Keep the weight and aim for 1–2 more reps.')}</div>`;
 }
 function openEx(sp,d,i){
- const p=U(),id=curEx(sp,d,i),x=EX[id],sr=scheme(id,SPL[sp].days[d].ex[i][1]),k=slotKey(sp,d,i);
+ const p=U(),id=curEx(sp,d,i),sr=scheme(id,SPL[sp].days[d].ex[i][1]),k=slotKey(sp,d,i);
  const sets=parseInt(sr)||3,T=(p.hist[id]||[]).find(s=>s.d==today())||{sets:[]};
- let rows='';for(let s=0;s<sets;s++){const r=T.sets[s]||{};rows+=`<div class="set"><span>جولة ${s+1}</span><input inputmode="decimal" placeholder="الوزن كجم" value="${esc(r.w||'')}" onchange="logSet('${id}',${s},'w',this.value)"><input inputmode="numeric" placeholder="العدات" value="${esc(r.r||'')}" onchange="logSet('${id}',${s},'r',this.value)"></div>`}
- openSheet(`<div class="dt"><div class="anim">${pics(id)}<span class="lbl">بداية ↔ نهاية الحركة</span></div>
-  <h2>${x.n}</h2><div class="en" style="color:var(--mut);direction:ltr;text-align:right">${x.en}</div>
-  <div class="chips"><span class="chip" style="color:var(--acc2)">${sr}</span>${x.m.map(m=>`<span class="chip">${m}</span>`).join('')}</div>
-  <div class="vids"><a class="vbtn" href="${yt(x.en+' proper form tutorial')}" target="_blank" rel="noopener">▶ فيديو شرح</a><a class="vbtn alt" href="${yt('طريقة أداء تمرين '+x.n+' '+x.en)}" target="_blank" rel="noopener">▶ شرح بالعربي</a></div>
-  <div class="sec"><h3>📝 سجّل أوزانك النهارده</h3>${advice(id,sr)}<div class="log">${rows}</div></div>
-  <div class="sec"><h3>✅ طريقة الأداء</h3><ol>${x.s.map(a=>`<li>${a}</li>`).join('')}</ol></div>
-  <div class="sec"><h3>❌ أخطاء شائعة</h3><ul>${x.x.map(a=>`<li>${a}</li>`).join('')}</ul></div>
-  <div class="sec"><h3>💡 نصيحة</h3><div style="line-height:1.8;font-size:14.5px">${x.t}</div></div>
-  <button class="btn" onclick="markDone('${k}')">${p.done[today()+'|'+k]?'✓ خلصته':'خلصت التمرين ✓'}</button>
-  <button class="btn ghost" onclick="openSwap('${sp}','${d}',${i})">🔁 بدّل بتمرين تاني</button></div>`);
+ let rows='';for(let s=0;s<sets;s++){const r=T.sets[s]||{};rows+=`<div class="set"><span>${L('جولة','Set')} ${s+1}</span><input inputmode="decimal" placeholder="${L('الوزن كجم','Weight kg')}" value="${esc(r.w||'')}" onchange="logSet('${id}',${s},'w',this.value)"><input inputmode="numeric" placeholder="${L('العدات','Reps')}" value="${esc(r.r||'')}" onchange="logSet('${id}',${s},'r',this.value)"></div>`}
+ openSheet(`<div class="dt"><div class="anim">${pics(id)}<span class="lbl">${L('بداية ↔ نهاية الحركة','start ↔ end')}</span></div>
+  <h2>${exN(id)}</h2>${DB.lang=='ar'?`<div class="en" style="color:var(--mut);direction:ltr;text-align:right">${EX[id].en}</div>`:''}
+  <div class="chips"><span class="chip" style="color:var(--acc2)">${sr}</span>${exM(id).map(m=>`<span class="chip">${m}</span>`).join('')}</div>
+  <div class="vids"><a class="vbtn" href="${yt(EX[id].en+' proper form tutorial')}" target="_blank" rel="noopener">▶ ${L('فيديو شرح','Video tutorial')}</a><a class="vbtn alt" href="${yt('طريقة أداء تمرين '+EX[id].n+' '+EX[id].en)}" target="_blank" rel="noopener">▶ ${L('شرح بالعربي','Arabic video')}</a></div>
+  <div class="sec"><h3>📝 ${L('سجّل أوزانك النهارده','Log today’s sets')}</h3>${advice(id,sr)}<div class="log">${rows}</div></div>
+  <div class="sec"><h3>✅ ${L('طريقة الأداء','How to do it')}</h3><ol>${exS(id).map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
+  <div class="sec"><h3>❌ ${L('أخطاء شائعة','Common mistakes')}</h3><ul>${exX(id).map(a=>`<li>${a}</li>`).join('')}</ul></div>
+  <div class="sec"><h3>💡 ${L('نصيحة','Tip')}</h3><div style="line-height:1.8;font-size:14.5px">${exT(id)}</div></div>
+  <button class="btn" onclick="markDone('${k}')">${p.done[today()+'|'+k]?'✓ '+L('خلصته','Done'):L('خلصت التمرين ✓','Mark as done ✓')}</button>
+  <button class="btn ghost" onclick="openSwap('${sp}','${d}',${i})">🔁 ${L('بدّل بتمرين تاني','Swap exercise')}</button></div>`);
 }
 function logSet(id,s,f,v){const p=U();p.hist[id]=p.hist[id]||[];let T=p.hist[id].find(x=>x.d==today());if(!T){T={d:today(),sets:[]};p.hist[id].push(T)}T.sets[s]=T.sets[s]||{};T.sets[s][f]=v;if(p.hist[id].length>80)p.hist[id].shift();save()}
 function markDone(k){const p=U(),kk=today()+'|'+k;p.done[kk]=!p.done[kk];for(const key of Object.keys(p.done))if(!key.startsWith(today()))delete p.done[key];save();closeSheet();render()}
 function openSwap(sp,d,i){
  const cur=curEx(sp,d,i),g=EX[cur].g,orig=SPL[sp].days[d].ex[i][0],alts=Object.keys(EX).filter(k=>EX[k].g==g);
- openSheet(`<div class="dt"><h2>بدّل التمرين</h2><div class="mut">بدائل لنفس العضلة: ${G[g]}</div>
- ${alts.map(a=>`<div class="alt-item ${a==cur?'cur':''}" onclick="doSwap('${sp}','${d}',${i},'${a}')"><div class="thumb">${pics(a)}</div><div class="meta"><div class="nm">${EX[a].n}${a==orig?' <span class="mut">(الأصلي)</span>':''}</div><div class="en mut" style="direction:ltr;text-align:right">${EX[a].en}</div></div>${a==cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`);
+ openSheet(`<div class="dt"><h2>${L('بدّل التمرين','Swap exercise')}</h2><div class="mut">${L('بدائل لنفس العضلة','Alternatives for the same muscle')}: ${L(G[g],GE[g])}</div>
+ ${alts.map(a=>`<div class="alt-item ${a==cur?'cur':''}" onclick="doSwap('${sp}','${d}',${i},'${a}')"><div class="thumb">${pics(a)}</div><div class="meta"><div class="nm">${exN(a)}${a==orig?` <span class="mut">(${L('الأصلي','original')})</span>`:''}</div>${DB.lang=='ar'?`<div class="en mut" style="direction:ltr;text-align:right">${EX[a].en}</div>`:''}</div>${a==cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`);
 }
 function doSwap(sp,d,i,a){const p=U(),k=slotKey(sp,d,i);if(a==SPL[sp].days[d].ex[i][0])delete p.swaps[k];else p.swaps[k]=a;save();closeSheet();render()}
 
 // ---------- الأكل ----------
-const MEALS={3:[['فطار',.3,'b'],['غدا',.4,'l'],['عشا',.3,'l']],4:[['فطار',.25,'b'],['غدا',.35,'l'],['سناك',.15,'s'],['عشا',.25,'l']],5:[['فطار',.2,'b'],['سناك الصبح',.12,'s'],['غدا',.3,'l'],['سناك بعد التمرين',.13,'s'],['عشا',.25,'l']]};
+const MEALS={3:[[['فطار','Breakfast'],.3,'b'],[['غدا','Lunch'],.4,'l'],[['عشا','Dinner'],.3,'l']],4:[[['فطار','Breakfast'],.25,'b'],[['غدا','Lunch'],.35,'l'],[['سناك','Snack'],.15,'s'],[['عشا','Dinner'],.25,'l']],5:[[['فطار','Breakfast'],.2,'b'],[['سناك الصبح','Morning snack'],.12,'s'],[['غدا','Lunch'],.3,'l'],[['سناك بعد التمرين','Post-workout snack'],.13,'s'],[['عشا','Dinner'],.25,'l']]};
 const OPT={b:{p:['egg','gyog','cott','foul','egg'],c:['oats','toast','bread','oats','banana'],v:[null],f:['pb','almond','avoc','feta']},
  l:{p:['chk','beef','fish','chk','salm','tuna','kofta','shrimp'],c:['basm','rice','pasta','pot','swp','bread'],v:['salad','broc'],f:['oil']},
  s:{p:['gyog','whey','cott','gyog'],c:['banana','dates','apple','oats'],v:[null],f:['almond','pb']}};
-function item(id,g){const f=FD[id]||U().custom.find(x=>x.id==id);const m=g/100;return{id,n:f.n,g:Math.round(g),k:Math.round(f.k*m),p:+(f.p*m).toFixed(1),c:+(f.c*m).toFixed(1),f:+(f.f*m).toFixed(1)}}
+function item(id,g){const f=FD[id]||U().custom.find(x=>x.id==id);const m=g/100;return{id,n:f.n,nE:f.nE||f.n,g:Math.round(g),k:Math.round(f.k*m),p:+(f.p*m).toFixed(1),c:+(f.c*m).toFixed(1),f:+(f.f*m).toFixed(1)}}
 const tot=a=>a.reduce((s,x)=>({k:s.k+x.k,p:s.p+x.p,c:s.c+x.c,f:s.f+x.f}),{k:0,p:0,c:0,f:0});
 function planDay(p){
  const t=calc(p),M=MEALS[p.meals]||MEALS[4],sd=p.seed||0;
  return M.map(([nm,sh,ty],mi)=>{
-  const o=OPT[ty],pick=(a,j)=>a[(sd+mi+j)%a.length],its=[];
-  const kT=t.kcal*sh,pT=t.P*sh,cT=t.C*sh;
-  const pf=FD[pick(o.p,0)];let gp=pT*0.8/(pf.p/100);
-  gp=pf.id=='egg'?Math.max(2,Math.min(5,Math.round(gp/50)))*50:Math.min(pf.id=='whey'?45:300,Math.max(pf.id=='whey'?30:60,r10(gp)));
-  its.push(item(pf.id,gp));
-  const vid=pick(o.v,1);if(vid)its.push(item(vid,FD[vid].g));
-  const cf=FD[pick(o.c,2)],rc=cT-tot(its).c;if(rc>8){let gc=rc/(cf.c/100);gc=cf.id=='toast'||cf.id=='bread'?Math.max(1,Math.round(gc/cf.g))*cf.g:Math.max(20,r10(gc));its.push(item(cf.id,gc))}
-  const rk=kT-tot(its).k,ff=FD[pick(o.f,3)];if(rk>40){let gf=Math.min(ff.id=='oil'?15:40,Math.round(rk/(ff.k/100)/5)*5);if(gf>=5)its.push(item(ff.id,gf))}
-  return{nm,its};
+  const o=OPT[ty],pk=(a,j)=>a[(sd+mi+j)%a.length],its=[],kT=t.kcal*sh,pT=t.P*sh,cT=t.C*sh;
+  const pf=FD[pk(o.p,0)];let gp=pT*0.8/(pf.p/100);
+  gp=pf.id=='egg'?Math.max(2,Math.min(5,Math.round(gp/50)))*50:Math.min(pf.id=='whey'?45:300,Math.max(pf.id=='whey'?30:60,r10(gp)));its.push(item(pf.id,gp));
+  const vid=pk(o.v,1);if(vid)its.push(item(vid,FD[vid].g));
+  const cf=FD[pk(o.c,2)],rc=cT-tot(its).c;if(rc>8){let gc=rc/(cf.c/100);gc=cf.id=='toast'||cf.id=='bread'?Math.max(1,Math.round(gc/cf.g))*cf.g:Math.max(20,r10(gc));its.push(item(cf.id,gc))}
+  const rk=kT-tot(its).k,ff=FD[pk(o.f,3)];if(rk>40){let gf=Math.min(ff.id=='oil'?15:40,Math.round(rk/(ff.k/100)/5)*5);if(gf>=5)its.push(item(ff.id,gf))}
+  return{nm:pick2(nm),its};
  });
 }
 function bar(l,v,t,u,cl){const pc=Math.min(100,t?v/t*100:0);return `<div class="mb"><div class="mbt"><span>${l}</span><span><b>${Math.round(v)}</b> / ${t} ${u}</span></div><div class="mbb"><i style="width:${pc}%;background:${v>t*1.08?'#e5484d':cl}"></i></div></div>`}
+const g_=()=>L('جم','g');
 function foodHTML(){
- const p=U(),t=calc(p),L=p.food[fdate]||[],T=tot(L),rem=t.kcal-T.k;
- let h=`<div class="page"><div class="dnav"><button onclick="shiftD(-1)" aria-label="اليوم اللي فات">›</button><b>${fdate==today()?'النهارده':esc(fdate)}</b><button onclick="shiftD(1)" aria-label="اليوم اللي بعده" ${fdate==today()?'disabled':''}>‹</button></div>
- <div class="kc"><div class="kbig">${Math.abs(rem)}</div><div class="mut">${rem>=0?'سعرة فاضلالك':'سعرة زيادة عن هدفك'} · الهدف ${t.kcal}</div>
- ${bar('سعرات',T.k,t.kcal,'','#ff6a2b')}${bar('بروتين',T.p,t.P,'جم','#33d17a')}${bar('كارب',T.c,t.C,'جم','#4aa3ff')}${bar('دهون',T.f,t.F,'جم','#ffb347')}
- <div class="mut" style="margin-top:6px">💧 مية: ${t.water} لتر في اليوم</div></div>
- <button class="btn" onclick="openAdd()">➕ ضيف أكل</button>
- <div class="sec"><h3>🧾 اللي أكلته</h3>${L.length?L.map((x,i)=>`<div class="fi"><div><b>${esc(x.n)}</b><div class="mut">${x.g} جم · ب ${x.p} · ك ${x.c} · د ${x.f}</div></div><div class="fk">${x.k}<button onclick="delFood(${i})">✕</button></div></div>`).join(''):'<div class="mut">لسه مسجلتش أكل. اضغط "ضيف أكل" أو سجّل وجبة من الخطة المقترحة تحت.</div>'}</div>
- <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">🍽 خطة أكل مقترحة ليك <button class="mini" onclick="U().seed=(U().seed||0)+1;save();render()">🔄 غيّر</button></h3>
- <div class="mut" style="margin-bottom:6px">متحسبة على هدفك (${GOALS[p.goal]}). الأوزان للأكل مطبوخ. ولو جربت "غيّر" هتطلعلك أصناف تانية.</div>`;
- planDay(p).forEach((m,mi)=>{const s=tot(m.its);h+=`<div class="meal"><div class="mh"><b>${m.nm}</b><span class="mut">${s.k} سعرة · ${Math.round(s.p)} ب</span></div>${m.its.map(x=>`<div class="mi">• ${esc(x.n)} <span class="mut">${x.g} جم</span></div>`).join('')}<button class="mini" onclick="addMeal(${mi})">✔ أكلتها، سجّلها</button></div>`});
- return h+`<div class="mut" style="font-size:12px;margin-top:6px">القيم تقريبية وممكن تختلف حسب الصنف وطريقة الطبخ.</div></div></div>`;
+ const p=U(),t=calc(p),Lg=p.food[fdate]||[],T=tot(Lg),rem=t.kcal-T.k;
+ let h=`<div class="page"><div class="dnav"><button onclick="shiftD(-1)">${DB.lang=='en'?'‹':'›'}</button><b>${fdate==today()?L('النهارده','Today'):esc(fdate)}</b><button onclick="shiftD(1)" ${fdate==today()?'disabled':''}>${DB.lang=='en'?'›':'‹'}</button></div>
+ <div class="kc"><div class="kbig">${Math.abs(rem)}</div><div class="mut">${rem>=0?L('سعرة فاضلالك','kcal left'):L('سعرة زيادة عن هدفك','kcal over target')} · ${L('الهدف','Target')} ${t.kcal}</div>
+ ${bar(L('سعرات','Calories'),T.k,t.kcal,'','#ff6a2b')}${bar(L('بروتين','Protein'),T.p,t.P,g_(),'#33d17a')}${bar(L('كارب','Carbs'),T.c,t.C,g_(),'#4aa3ff')}${bar(L('دهون','Fat'),T.f,t.F,g_(),'#ffb347')}
+ <div class="mut" style="margin-top:6px">💧 ${L('مية','Water')}: ${t.water} ${L('لتر في اليوم','L per day')}</div></div>
+ <div class="g2"><button class="btn" onclick="openAdd()">➕ ${L('ضيف أكل','Add food')}</button><button class="btn scan" onclick="openScan()">📷 ${L('افحص أكل','Scan food')}</button></div>
+ <div class="sec"><h3>🧾 ${L('اللي أكلته','What I ate')}</h3>${Lg.length?Lg.map((x,i)=>`<div class="fi"><div><b>${esc(DB.lang=='en'?x.nE||x.n:x.n)}</b><div class="mut">${x.g} ${g_()} · ${L('ب','P')} ${x.p} · ${L('ك','C')} ${x.c} · ${L('د','F')} ${x.f}</div></div><div class="fk">${x.k}<button onclick="delFood(${i})">✕</button></div></div>`).join(''):`<div class="mut">${L('لسه مسجلتش أكل. اضغط "ضيف أكل" أو "افحص أكل"، أو سجّل وجبة من الخطة المقترحة تحت.','Nothing logged yet. Tap "Add food" or "Scan food", or log a meal from the suggested plan below.')}</div>`}</div>
+ <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">🍽 ${L('خطة أكل مقترحة ليك','Suggested meal plan')} <button class="mini" onclick="U().seed=(U().seed||0)+1;save();render()">🔄 ${L('غيّر','Shuffle')}</button></h3>
+ <div class="mut" style="margin-bottom:6px">${L('متحسبة على هدفك','Calculated for your goal')} (${pick2(GOALS[p.goal])}). ${L('الأوزان للأكل مطبوخ.','Weights are for cooked food.')}</div>`;
+ planDay(p).forEach((m,mi)=>{const s=tot(m.its);h+=`<div class="meal"><div class="mh"><b>${m.nm}</b><span class="mut">${s.k} ${L('سعرة','kcal')} · ${Math.round(s.p)} ${L('ب','P')}</span></div>${m.its.map(x=>`<div class="mi">• ${esc(fN(x))} <span class="mut">${x.g} ${g_()}</span></div>`).join('')}<button class="mini" onclick="addMeal(${mi})">✔ ${L('أكلتها، سجّلها','I ate it, log it')}</button></div>`});
+ return h+`<div class="mut" style="font-size:12px;margin-top:6px">${L('القيم تقريبية وممكن تختلف حسب الصنف وطريقة الطبخ.','Values are approximate and vary by brand and cooking.')}</div></div></div>`;
 }
 function shiftD(n){const d=pdate(fdate);d.setDate(d.getDate()+n);if(dstr(d)<=today())fdate=dstr(d);render()}
 function pushFood(x){const p=U();(p.food[fdate]=p.food[fdate]||[]).push(x);const ks=Object.keys(p.food).sort();while(ks.length>120)delete p.food[ks.shift()];save()}
 function addMeal(mi){planDay(U())[mi].its.forEach(pushFood);render()}
 function delFood(i){U().food[fdate].splice(i,1);save();render()}
 function allFoods(){return [...U().custom,...Object.values(FD)]}
-function openAdd(){openSheet(`<div class="dt"><h2>ضيف أكل</h2><input id="fs" class="inp" placeholder="🔍 دوّر: فراخ، رز، بيض..." oninput="fl()" autocomplete="off"><div id="fr"></div>
- <details class="sec"><summary><b>أكلة مش موجودة؟ ضيفها</b></summary><div class="mut">القيم لكل 100 جم (تلاقيها على ظهر العلبة).</div>
- <input id="cn" class="inp" placeholder="اسم الأكلة"><div class="g4"><input id="ck" class="inp" inputmode="decimal" placeholder="سعرات"><input id="cp" class="inp" inputmode="decimal" placeholder="بروتين"><input id="cc" class="inp" inputmode="decimal" placeholder="كارب"><input id="cf" class="inp" inputmode="decimal" placeholder="دهون"></div>
- <button class="btn ghost" onclick="addCustom()">احفظ الأكلة</button></details></div>`);fl()}
-function fl(){const q=(document.getElementById('fs').value||'').trim();
- document.getElementById('fr').innerHTML=allFoods().filter(f=>!q||f.n.includes(q)).slice(0,40).map(f=>`<div class="fi" onclick="pickFood('${f.id}')"><div><b>${esc(f.n)}</b><div class="mut">${f.k} سعرة · ب ${f.p} لكل 100 جم</div></div><span class="fk">＋</span></div>`).join('')||'<div class="mut">مفيش نتايج، ضيفها تحت.</div>'}
+function openAdd(){openSheet(`<div class="dt"><h2>${L('ضيف أكل','Add food')}</h2><input id="fs" class="inp" placeholder="🔍 ${L('دوّر: فراخ، رز، بيض...','Search: chicken, rice, egg...')}" oninput="fl()" autocomplete="off"><div id="fr"></div>
+ <details class="sec"><summary><b>${L('أكلة مش موجودة؟ ضيفها','Not listed? Add it')}</b></summary><div class="mut">${L('القيم لكل 100 جم (تلاقيها على ظهر العلبة) أو استخدم "افحص أكل".','Values per 100 g (from the label) or use "Scan food".')}</div>
+ <input id="cn" class="inp" placeholder="${L('اسم الأكلة','Food name')}"><div class="g4"><input id="ck" class="inp" inputmode="decimal" placeholder="${L('سعرات','kcal')}"><input id="cp" class="inp" inputmode="decimal" placeholder="${L('بروتين','Protein')}"><input id="cc" class="inp" inputmode="decimal" placeholder="${L('كارب','Carbs')}"><input id="cf" class="inp" inputmode="decimal" placeholder="${L('دهون','Fat')}"></div>
+ <button class="btn ghost" onclick="addCustom()">${L('احفظ الأكلة','Save food')}</button></details></div>`);fl()}
+function fl(){const q=(document.getElementById('fs').value||'').trim().toLowerCase();
+ document.getElementById('fr').innerHTML=allFoods().filter(f=>!q||f.n.includes(q)||(f.nE||'').toLowerCase().includes(q)).slice(0,40).map(f=>`<div class="fi" onclick="pickFood('${f.id}')"><div><b>${esc(fN(f))}</b><div class="mut">${f.k} ${L('سعرة','kcal')} · ${L('ب','P')} ${f.p} ${L('لكل 100 جم','per 100 g')}</div></div><span class="fk">＋</span></div>`).join('')||`<div class="mut">${L('مفيش نتايج، ضيفها تحت.','No results, add it below.')}</div>`}
 function pickFood(id){const f=allFoods().find(x=>x.id==id),g=f.g||100;
- openSheet(`<div class="dt"><h2>${esc(f.n)}</h2><div class="mut">الحصة: ${esc(f.u||'100 جم')} = ${g} جم</div>
- <div class="qs">${[.5,1,1.5,2].map(m=>`<button class="mini" onclick="document.getElementById('gq').value=${Math.round(g*m)};pv('${id}')">${m}× حصة</button>`).join('')}</div>
- <div class="fl"><label>الكمية بالجرام</label><input id="gq" class="inp" inputmode="decimal" value="${g}" oninput="pv('${id}')"></div><div id="pvv" class="adv"></div>
- <button class="btn" onclick="const g=+document.getElementById('gq').value;if(g>0){pushFood(item('${id}',g));closeSheet();render()}">سجّل</button></div>`);pv(id)}
-function pv(id){const g=+document.getElementById('gq').value||0,x=item(id,g);document.getElementById('pvv').innerHTML=`${x.k} سعرة · بروتين ${x.p} · كارب ${x.c} · دهون ${x.f}`}
+ openSheet(`<div class="dt"><h2>${esc(fN(f))}</h2><div class="mut">${L('الحصة','Portion')}: ${esc(L(f.u||'100 جم',f.uE||f.u||'100 g'))} = ${g} ${g_()}</div>
+ <div class="qs">${[.5,1,1.5,2].map(m=>`<button class="mini" onclick="document.getElementById('gq').value=${Math.round(g*m)};pv('${id}')">${m}× ${L('حصة','portion')}</button>`).join('')}</div>
+ <div class="fl"><label>${L('الكمية بالجرام','Amount (g)')}</label><input id="gq" class="inp" inputmode="decimal" value="${g}" oninput="pv('${id}')"></div><div id="pvv" class="adv"></div>
+ <button class="btn" onclick="const g=+document.getElementById('gq').value;if(g>0){pushFood(item('${id}',g));closeSheet();render()}">${L('سجّل','Log it')}</button></div>`);pv(id)}
+function pv(id){const g=+document.getElementById('gq').value||0,x=item(id,g);document.getElementById('pvv').innerHTML=`${x.k} ${L('سعرة','kcal')} · ${L('بروتين','Protein')} ${x.p} · ${L('كارب','Carbs')} ${x.c} · ${L('دهون','Fat')} ${x.f}`}
 function addCustom(){const v=i=>+document.getElementById(i).value||0,n=document.getElementById('cn').value.trim();if(!n||!v('ck'))return;
- U().custom.push({id:'c'+Date.now(),n,k:v('ck'),p:v('cp'),c:v('cc'),f:v('cf'),g:100,u:'100 جم'});save();openAdd()}
+ U().custom.push({id:'c'+Date.now(),n,nE:n,k:v('ck'),p:v('cp'),c:v('cc'),f:v('cf'),g:100,u:'100 جم',uE:'100 g'});save();openAdd()}
+
+// ---------- 📷 فحص الأكل ----------
+let SC=null;
+function openScan(){
+ const hasK=!!DB.gkey;
+ openSheet(`<div class="dt"><h2>📷 ${L('افحص أكل','Scan food')}</h2><div class="mut" style="line-height:1.7">${L('صوّر جدول القيم الغذائية اللي على العبوة، أو صوّر طبق الأكل، والبرنامج هيقولك إذا كان مناسب لهدفك ولا لأ.','Snap the nutrition facts on a package, or a photo of a meal, and the app tells you whether it fits your goal.')}</div>
+ <label class="scanbtn"><input type="file" accept="image/*" capture="environment" onchange="gotImg(this,'label')">📦<b>${L('جدول القيم على العبوة','Nutrition label')}</b><span>${hasK?L('بالذكاء الاصطناعي (Gemini)','With AI (Gemini)'):L('قراءة مجانية جوه الموبايل','Free on-device reading')}</span></label>
+ <label class="scanbtn ${hasK?'':'off'}"><input type="file" accept="image/*" capture="environment" ${hasK?'':'disabled'} onchange="gotImg(this,'meal')">🍽<b>${L('صورة طبق أكل','Photo of a meal')}</b><span>${hasK?L('Gemini هيتعرف على الأكل ويقدّر الكمية','Gemini identifies the food and estimates the portion'):L('محتاج مفتاح Gemini المجاني. حطه من قايمة اسمك ← مفتاح Gemini','Needs a free Gemini key: tap your name ← Gemini key')}</span></label>
+ <div class="mut" style="font-size:12px;margin-top:8px">${L('تقدر تختار صورة من الاستوديو بدل الكاميرا.','You can also pick a photo from your gallery.')}</div>
+ <div id="scr"></div></div>`);
+}
+function shrink(file,max){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',0.85))};im.onerror=rej;im.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function scStatus(h){const e=document.getElementById('scr');if(e)e.innerHTML=h}
+async function gotImg(inp,mode){
+ const f=inp.files&&inp.files[0];if(!f)return;
+ let url;try{url=await shrink(f,mode=='label'?1600:1024)}catch(e){scStatus(`<div class="adv">❌ ${L('مقدرتش أفتح الصورة','Could not open the image')}</div>`);return}
+ scStatus(`<img src="${url}" class="prev"><div class="adv" id="scs">⏳ ${L('بحلل الصورة...','Analysing the image...')}</div>`);
+ try{
+  if(DB.gkey)SC=await gemini(url,mode);
+  else SC=await ocrLabel(url);
+  showScan(url);
+ }catch(e){const el=document.getElementById('scs');if(el)el.innerHTML='❌ '+esc(e.message||e)+(mode=='label'?`<br><button class="mini" onclick="SC={name:'',basis:100,per:{},portion:100,src:'manual'};showScan('${''}')">${L('دخّل الأرقام بإيدك','Enter values manually')}</button>`:'')}
+}
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector(`script[src="${src}"]`))return res();const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(L('مفيش إنترنت أو المكتبة مش متاحة','No internet or library unavailable')));document.head.appendChild(s)})}
+async function ocrLabel(url){
+ await loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+ const st=document.getElementById('scs');
+ const r=await Tesseract.recognize(url,'eng',{logger:m=>{if(st&&m.status=='recognizing text')st.innerHTML='⏳ '+L('بقرا الجدول... ','Reading the label... ')+Math.round(m.progress*100)+'%'}});
+ return parseLabel(r.data.text);
+}
+function parseLabel(txt){
+ const lines=txt.toLowerCase().replace(/,/g,'.').replace(/[oO](?=\d)|(?<=\d)[oO]/g,'0').split('\n');
+ const num=s=>{const m=s.match(/(\d+(?:\.\d+)?)/);return m?+m[1]:null};
+ const after=(s,kw)=>num(s.slice(s.search(kw)));
+ const per={};let basis=100,portion=null;
+ for(const l of lines){
+  if(per.kcal==null){const m=l.match(/(\d+(?:\.\d+)?)\s*k\s*cal/);if(m)per.kcal=+m[1];else if(/calories|energy/.test(l)&&!/kj/.test(l)){const v=after(l,/calories|energy/);if(v)per.kcal=v}}
+  if(/protein/.test(l)&&per.p==null)per.p=after(l,/protein/);
+  if(/carbohydrate|carbs|total carb/.test(l)&&per.c==null)per.c=after(l,/carbohydrate|carbs|total carb/);
+  if(/sugar/.test(l)&&!/added/.test(l)&&per.sugar==null)per.sugar=after(l,/sugar/);
+  if(/saturat/.test(l)&&per.satfat==null)per.satfat=after(l,/saturat/);
+  else if(/fat/.test(l)&&!/trans/.test(l)&&per.f==null)per.f=after(l,/fat/);
+  if(/fib(er|re)/.test(l)&&per.fiber==null)per.fiber=after(l,/fib/);
+  if(/sodium/.test(l)&&per.sodium==null){let v=after(l,/sodium/);if(v!=null&&!/mg/.test(l)&&v<10)v*=1000;per.sodium=v}
+  if(/salt/.test(l)&&per.sodium==null){const v=after(l,/salt/);if(v!=null)per.sodium=Math.round(v*400)}
+  if(/serving size|per serving|portion/.test(l)&&portion==null){const m=l.match(/(\d+(?:\.\d+)?)\s*g/);if(m)portion=+m[1]}
+ }
+ const has100=/100\s*g|100g|100 ml|100ml|per 100/.test(txt.toLowerCase());
+ if(!has100&&portion)basis=portion;
+ if(per.kcal==null&&per.p==null&&per.c==null)throw new Error(L('مقدرتش أقرا الجدول. صوّره قريب وفي نور كويس، أو دخّل الأرقام بإيدك.','Could not read the label. Take a closer, well-lit photo or enter values manually.'));
+ return{name:'',basis,per,portion:portion||100,src:'ocr'};
+}
+async function gemini(url,mode){
+ const b64=url.split(',')[1];
+ const prompt=`You are a precise nutrition analyst. Look at this image. ${mode=='label'?'It should be a nutrition facts table on a package. Read the values exactly as printed (prefer the per 100 g / 100 ml column if present).':'It should be a photo of food or a meal. Identify each food and estimate realistic portion weights in grams, then estimate total nutrition.'}
+Return ONLY a JSON object, no markdown:
+{"kind":"label"|"meal","name_ar":"short Arabic name","name_en":"short English name","basis_g":number (grams the values in "per" refer to; for a meal use the total portion grams),"per":{"kcal":number,"p":number,"c":number,"f":number,"sugar":number|null,"satfat":number|null,"fiber":number|null,"sodium_mg":number|null},"portion_g":number (one serving or the whole meal in grams),"items":[{"ar":"","en":"","g":number}],"confidence":"low"|"medium"|"high"}
+If the image has no food or label, return {"kind":"none"}.`;
+ const models=['gemini-2.5-flash','gemini-flash-latest','gemini-2.0-flash'];let lastErr;
+ for(const m of models){
+  try{
+   const r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${encodeURIComponent(DB.gkey)}`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({contents:[{parts:[{text:prompt},{inline_data:{mime_type:'image/jpeg',data:b64}}]}],generationConfig:{temperature:0.2,responseMimeType:'application/json'}})});
+   const j=await r.json();
+   if(!r.ok){lastErr=new Error((j.error&&j.error.message)||('HTTP '+r.status));if(r.status==404)continue;if(r.status==400&&/API key/i.test(lastErr.message))throw new Error(L('مفتاح Gemini مش صحيح. راجعه من قايمة اسمك.','Invalid Gemini key. Check it from your name menu.'));continue}
+   const t=j.candidates?.[0]?.content?.parts?.map(x=>x.text||'').join('')||'';
+   const o=JSON.parse(t.replace(/```json|```/g,'').trim());
+   if(o.kind=='none')throw new Error(L('مش لاقي أكل أو جدول قيم في الصورة.','No food or nutrition label found in the photo.'));
+   const per={kcal:o.per?.kcal,p:o.per?.p,c:o.per?.c,f:o.per?.f,sugar:o.per?.sugar,satfat:o.per?.satfat,fiber:o.per?.fiber,sodium:o.per?.sodium_mg};
+   return{name:L(o.name_ar||o.name_en,o.name_en||o.name_ar)||'',nameE:o.name_en||'',basis:+o.basis_g||100,per,portion:+o.portion_g||+o.basis_g||100,items:o.items||[],conf:o.confidence,kind:o.kind,src:'ai'};
+  }catch(e){if(/Gemini|مفتاح|No food|مش لاقي/.test(e.message))throw e;lastErr=e}
+ }
+ throw lastErr||new Error('Gemini error');
+}
+const NF=[['kcal',['سعرات','Calories'],''],['p',['بروتين','Protein'],'g'],['c',['كارب','Carbs'],'g'],['f',['دهون','Fat'],'g'],['sugar',['سكر','Sugar'],'g'],['satfat',['دهون مشبعة','Sat. fat'],'g'],['fiber',['ألياف','Fiber'],'g'],['sodium',['صوديوم','Sodium'],'mg']];
+function showScan(url){
+ const s=SC,el=document.getElementById('scr');
+ el.innerHTML=`${url?`<img src="${url}" class="prev">`:''}
+ ${s.src=='ocr'?`<div class="adv">🔎 ${L('اتأكد من الأرقام وصلّح أي رقم غلط (القراءة المجانية ممكن تغلط).','Check the numbers and fix any mistakes (free reading can misread).')}</div>`:''}
+ ${s.src=='ai'&&s.items&&s.items.length?`<div class="adv">🍽 ${s.items.map(i=>`${esc(L(i.ar||i.en,i.en||i.ar))} ~${Math.round(i.g)}${g_()}`).join(' · ')}${s.conf?` <span class="mut">(${L('دقة التقدير','confidence')}: ${esc(s.conf)})</span>`:''}</div>`:''}
+ <div class="fl"><label>${L('الاسم','Name')}</label><input id="sn" class="inp" value="${esc(s.name)}" placeholder="${L('مثلاً: زبادي بالفراولة','e.g. strawberry yogurt')}"></div>
+ <div class="fl"><label>${L('القيم دي لكل كام جرام؟','These values are per how many grams?')}</label><input id="sb" class="inp" inputmode="decimal" value="${s.basis}" oninput="evalScan()"></div>
+ <div class="nfg">${NF.map(([k,l,u])=>`<label><span>${pick2(l)}${u?` (${u=='g'?g_():L('مجم','mg')})`:''}</span><input id="n_${k}" class="inp" inputmode="decimal" value="${s.per[k]??''}" oninput="evalScan()"></label>`).join('')}</div>
+ <div class="fl"><label>${L('هتاكل كام جرام؟','How many grams will you eat?')}</label><input id="sg" class="inp" inputmode="decimal" value="${Math.round(s.portion)}" oninput="evalScan()"></div>
+ <div id="verd"></div>
+ <button class="btn" onclick="logScan()">✔ ${L('سجّله في أكلي','Log it')}</button>
+ <button class="btn ghost" onclick="saveScan(this)">⭐ ${L('احفظه في أكلاتي','Save to my foods')}</button>`;
+ evalScan();
+}
+function scanVals(){const v=id=>{const x=document.getElementById(id).value;return x===''?null:+x};const b=v('sb')||100,per={};NF.forEach(([k])=>{const x=v('n_'+k);per[k]=x==null?null:x*100/b});return{per100:per,g:v('sg')||0,name:document.getElementById('sn').value.trim()}}
+function judge(per,g,p){
+ const t=calc(p),eaten=tot(p.food[fdate]||[]).k,left=t.kcal-eaten,kc=(per.kcal||0)*g/100,why=[];let score=0,red=0;
+ const add=(s,txt,r)=>{score+=s;if(r)red++;why.push([s>0?'✅':s<0?(r?'🔴':'🟠'):'ℹ️',txt])};
+ if(per.sugar!=null){if(per.sugar>22.5)add(-2,L(`سكر عالي (${per.sugar.toFixed(1)} جم لكل 100 جم)`,`High sugar (${per.sugar.toFixed(1)} g/100 g)`),1);else if(per.sugar>5)add(-1,L('سكر متوسط','Medium sugar'));else add(1,L('سكر قليل','Low sugar'))}
+ if(per.satfat!=null){if(per.satfat>5)add(-2,L('دهون مشبعة عالية','High saturated fat'),1);else if(per.satfat>1.5)add(-1,L('دهون مشبعة متوسطة','Medium saturated fat'))}
+ if(per.f!=null&&per.f>17.5&&p.goal!='bulk')add(-1,L('دهون كتير','High in fat'));
+ if(per.sodium!=null){if(per.sodium>600)add(-2,L('ملح عالي','High salt'),1);else if(per.sodium>120)add(-1,L('ملح متوسط','Medium salt'))}
+ if(per.kcal){const pd=(per.p||0)*4/per.kcal*100;
+  if(pd>=25)add(2,L(`بروتين ممتاز (${Math.round(pd)}% من السعرات)`,`Excellent protein (${Math.round(pd)}% of calories)`));else if(pd>=15)add(1,L('بروتين كويس','Good protein'));else if(pd<8&&per.kcal>150)add(-1,L('بروتين قليل','Low protein'));
+  if((p.goal=='cut'||p.goal=='recomp')&&per.kcal>400)add(-1,L('سعرات عالية لكل جرام، صعب على التنشيف','Very calorie-dense, hard for a cut'));
+  if(p.goal=='bulk'&&per.kcal>250&&(per.p||0)>=8)add(1,L('سعرات وبروتين يساعدوا على التضخيم','Calories + protein that help a bulk'))}
+ if(per.fiber!=null&&per.fiber>=6)add(1,L('ألياف عالية','High fiber'));
+ if(kc>0){if(kc>left)add(-2,L(`الكمية دي (${Math.round(kc)} سعرة) أكتر من اللي فاضلك النهارده (${Math.max(0,left)})`,`This amount (${Math.round(kc)} kcal) is more than you have left today (${Math.max(0,left)})`),p.goal=='cut');else add(0,L(`الكمية دي ${Math.round(kc)} سعرة، وهيفضلك ${left-Math.round(kc)}`,`This amount is ${Math.round(kc)} kcal, leaving ${left-Math.round(kc)}`))}
+ const v=red>=2||(red&&p.goal=='cut')||score<=-3?'no':score>=1&&!red?'yes':'mid';
+ return{v,why,kc};
+}
+function evalScan(){
+ const {per100,g}=scanVals();if(!document.getElementById('verd'))return;
+ if(per100.kcal==null){document.getElementById('verd').innerHTML=`<div class="adv">${L('دخّل السعرات على الأقل عشان أقيّم.','Enter at least the calories to evaluate.')}</div>`;return}
+ const j=judge(per100,g,U()),V={yes:['✅',L('مناسب لهدفك','Good for your goal'),'#33d17a'],mid:['⚠️',L('باعتدال','In moderation'),'#ffb347'],no:['❌',L('مش مناسب لهدفك','Not a good fit'),'#e5484d']}[j.v];
+ document.getElementById('verd').innerHTML=`<div class="verd" style="border-color:${V[2]}"><div class="vt" style="color:${V[2]}">${V[0]} ${V[1]}</div><div class="mut">${pick2(GOALS[U().goal])}</div>${j.why.map(w=>`<div class="vw">${w[0]} ${w[1]}</div>`).join('')}</div>`;
+}
+function logScan(){const {per100,g,name}=scanVals();if(!g||per100.kcal==null)return;const m=g/100,nm=name||L('أكلة متصورة','Scanned food');
+ pushFood({id:'scan',n:nm,nE:nm,g:Math.round(g),k:Math.round(per100.kcal*m),p:+((per100.p||0)*m).toFixed(1),c:+((per100.c||0)*m).toFixed(1),f:+((per100.f||0)*m).toFixed(1)});closeSheet();render()}
+function saveScan(b){const {per100,g,name}=scanVals();if(per100.kcal==null)return;const nm=name||L('أكلة متصورة','Scanned food');
+ U().custom.push({id:'c'+Date.now(),n:nm,nE:nm,k:Math.round(per100.kcal),p:+(per100.p||0).toFixed(1),c:+(per100.c||0).toFixed(1),f:+(per100.f||0).toFixed(1),g:Math.round(g)||100,u:Math.round(g)+' جم',uE:Math.round(g)+' g'});save();b.textContent='✅ '+L('اتحفظ في "ضيف أكل"','Saved to "Add food"')}
 
 // ---------- التقدم والوزن ----------
 function logWeight(p,w){p.wlog=p.wlog||[];const t=today(),e=p.wlog.find(x=>x.d==t);if(e)e.w=w;else p.wlog.push({d:t,w});p.w=w;if(p.wlog.length>400)p.wlog.shift()}
@@ -596,58 +786,59 @@ function autoAdjust(p){
  if(!p.wlog?.length||p.goal=='fit')return;const first=p.wlog[0].d;if(ddiff(first,today())<14)return;
  const wk=Math.floor(ddiff(first,today())/7);if(p.adjWk==wk)return;p.adjWk=wk;
  const a1=avgRange(p,0,7),a0=avgRange(p,7,14);if(!a1||!a0)return;const r=(a1-a0)/a0*100;let d=0,msg='';
- if(p.goal=='cut'||p.goal=='recomp'){if(r>-0.25){d=-150;msg='وزنك مانزلش كفاية الأسبوع اللي فات، فقلّلنا 150 سعرة.'}else if(r<-1){d=100;msg='وزنك نازل بسرعة زيادة، فزوّدنا 100 سعرة عشان تحافظ على عضلك.'}}
- else if(p.goal=='bulk'){if(r<0.1){d=150;msg='وزنك ماطلعش الأسبوع اللي فات، فزوّدنا 150 سعرة.'}else if(r>0.6){d=-100;msg='وزنك طالع بسرعة (غالباً دهون)، فقلّلنا 100 سعرة.'}}
- if(d){p.adj=Math.max(-500,Math.min(500,(p.adj||0)+d));p.adjMsg=today()+': '+msg}save();
+ if(p.goal=='cut'||p.goal=='recomp'){if(r>-0.25){d=-150;msg='down'}else if(r<-1){d=100;msg='fast'}}
+ else if(p.goal=='bulk'){if(r<0.1){d=150;msg='up'}else if(r>0.6){d=-100;msg='fastup'}}
+ if(d){p.adj=Math.max(-500,Math.min(500,(p.adj||0)+d));p.adjMsg={d:today(),k:msg}}save();
 }
+const ADJ={down:['وزنك مانزلش كفاية الأسبوع اللي فات، فقلّلنا 150 سعرة.','Weight did not drop enough last week, so we cut 150 kcal.'],fast:['وزنك نازل بسرعة زيادة، فزوّدنا 100 سعرة عشان تحافظ على عضلك.','Weight is dropping too fast, so we added 100 kcal to protect muscle.'],up:['وزنك ماطلعش الأسبوع اللي فات، فزوّدنا 150 سعرة.','Weight did not go up last week, so we added 150 kcal.'],fastup:['وزنك طالع بسرعة (غالباً دهون)، فقلّلنا 100 سعرة.','Weight is rising fast (likely fat), so we cut 100 kcal.']};
 function progHTML(){
- const p=U(),t=calc(p),W=p.wlog,first=W[0],last=W[W.length-1],ch=(last.w-first.w).toFixed(1);
- const a1=avgRange(p,0,7),a0=avgRange(p,7,14);
+ const p=U(),t=calc(p),W=p.wlog,first=W[0],last=W[W.length-1],ch=(last.w-first.w).toFixed(1),a1=avgRange(p,0,7),a0=avgRange(p,7,14);
  const wd=new Set();Object.values(p.hist).forEach(H=>H.forEach(s=>{if(ddiff(s.d,today())<30&&s.sets.some(x=>x&&x.w))wd.add(s.d)}));
  const best=Object.entries(p.hist).map(([id,H])=>[id,Math.max(0,...H.flatMap(s=>s.sets.filter(Boolean).map(x=>+x.w||0)))]).filter(x=>x[1]>0&&EX[x[0]]).sort((a,b)=>b[1]-a[1]).slice(0,6);
  let h=`<div class="page">`;
- if(DB.welcome){h+=`<div class="hero"><div class="hi">خطتك جاهزة يا ${esc(p.name)} 🎉</div><div class="hs">اخترنالك برنامج <b>${SPL[p.split].n}</b> (${SPL[p.split].dw}). تقدر تغيّره من تاب البرامج.</div></div>`;DB.welcome=0;save()}
- h+=`<div class="sec"><h3>🎯 أرقامك اليومية</h3><div class="stats">
-  <div><b>${t.kcal}</b><span>سعرة</span></div><div><b>${t.P}</b><span>بروتين جم</span></div><div><b>${t.C}</b><span>كارب جم</span></div><div><b>${t.F}</b><span>دهون جم</span></div></div>
-  <div class="mut" style="margin-top:8px;line-height:1.7">الحرق الأساسي ${t.bmr} · احتياجك الكلي حوالي ${t.tdee} سعرة · مؤشر كتلة الجسم ${t.bmi}<br>الهدف: ${GOALS[p.goal]}${p.adj?` · تعديل تلقائي ${p.adj>0?'+':''}${p.adj} سعرة`:''}</div>
-  ${p.adjMsg?`<div class="adv" style="margin-top:8px">🤖 ${esc(p.adjMsg)}</div>`:''}</div>
- <div class="sec"><h3>⚖️ وزنك</h3><div class="wrow"><input id="wi" class="inp" inputmode="decimal" placeholder="وزنك النهارده (كجم)"><button class="btn" style="margin:0;width:auto;padding:0 18px" onclick="const w=+document.getElementById('wi').value;if(w>30&&w<300){logWeight(U(),w);save();render()}">سجّل</button></div>
-  <div class="stats" style="margin-top:10px"><div><b>${first.w}</b><span>البداية</span></div><div><b>${last.w}</b><span>دلوقتي</span></div><div><b style="color:${ch<0?'var(--ok)':ch>0?'var(--acc2)':'inherit'}">${ch>0?'+':''}${ch}</b><span>الفرق</span></div><div><b>${a1&&a0?((a1-a0)>0?'+':'')+(a1-a0).toFixed(2):'—'}</b><span>آخر أسبوع</span></div></div>
+ if(DB.welcome){h+=`<div class="hero"><div class="hi">${L('خطتك جاهزة يا','Your plan is ready,')} ${esc(p.name)} 🎉</div><div class="hs">${L('اخترنالك برنامج','We picked')} <b>${sN(SPL[p.split])}</b> (${L(SPL[p.split].dw,SPL[p.split].dwE)}). ${L('تقدر تغيّره من تاب البرامج.','You can change it from the Programs tab.')}</div></div>`;DB.welcome=0;save()}
+ const am=p.adjMsg&&typeof p.adjMsg=='object'?`${p.adjMsg.d}: ${pick2(ADJ[p.adjMsg.k])}`:'';
+ h+=`<div class="sec"><h3>🎯 ${L('أرقامك اليومية','Your daily targets')}</h3><div class="stats">
+  <div><b>${t.kcal}</b><span>${L('سعرة','kcal')}</span></div><div><b>${t.P}</b><span>${L('بروتين جم','Protein g')}</span></div><div><b>${t.C}</b><span>${L('كارب جم','Carbs g')}</span></div><div><b>${t.F}</b><span>${L('دهون جم','Fat g')}</span></div></div>
+  <div class="mut" style="margin-top:8px;line-height:1.7">${L('الحرق الأساسي','BMR')} ${t.bmr} · ${L('احتياجك الكلي حوالي','TDEE about')} ${t.tdee} · BMI ${t.bmi}<br>${L('الهدف','Goal')}: ${pick2(GOALS[p.goal])}${p.adj?` · ${L('تعديل تلقائي','auto-adjust')} ${p.adj>0?'+':''}${p.adj}`:''}</div>
+  ${am?`<div class="adv" style="margin-top:8px">🤖 ${esc(am)}</div>`:''}</div>
+ <div class="sec"><h3>⚖️ ${L('وزنك','Your weight')}</h3><div class="wrow"><input id="wi" class="inp" inputmode="decimal" placeholder="${L('وزنك النهارده (كجم)','Today’s weight (kg)')}"><button class="btn" style="margin:0;width:auto;padding:0 18px" onclick="const w=+document.getElementById('wi').value;if(w>30&&w<300){logWeight(U(),w);save();render()}">${L('سجّل','Log')}</button></div>
+  <div class="stats" style="margin-top:10px"><div><b>${first.w}</b><span>${L('البداية','Start')}</span></div><div><b>${last.w}</b><span>${L('دلوقتي','Now')}</span></div><div><b style="color:${ch<0?'var(--ok)':ch>0?'var(--acc2)':'inherit'}">${ch>0?'+':''}${ch}</b><span>${L('الفرق','Change')}</span></div><div><b>${a1&&a0?((a1-a0)>0?'+':'')+(a1-a0).toFixed(2):'—'}</b><span>${L('آخر أسبوع','Last week')}</span></div></div>
   <div class="fig"><svg id="wc"></svg></div>
-  <div class="mut" style="font-size:12.5px;line-height:1.7">وزن نفسك الصبح على الريق مرتين أو تلاتة في الأسبوع. بعد أسبوعين من التسجيل، البرنامج بيظبط سعراتك لوحده كل أسبوع حسب نتيجتك.</div></div>
- <div class="sec"><h3>🏋️ التمرين</h3><div class="stats"><div><b>${wd.size}</b><span>تمرينة في آخر 30 يوم</span></div><div><b>${cycle().w}</b><span>رقم الأسبوع</span></div></div>
-  ${best.length?`<div class="mut" style="margin:10px 0 4px">أتقل أوزان شلتها:</div>${best.map(([id,w])=>`<div class="fi"><span>${EX[id].n}</span><b>${w} كجم</b></div>`).join('')}`:'<div class="mut" style="margin-top:8px">سجّل أوزانك جوه التمارين، وهتلاقي أرقامك القياسية هنا.</div>'}</div>
- <button class="btn ghost" onclick="DB.tab='setup';render()">✏️ عدّل بياناتي أو هدفي</button></div>`;
+  <div class="mut" style="font-size:12.5px;line-height:1.7">${L('وزن نفسك الصبح على الريق مرتين أو تلاتة في الأسبوع. بعد أسبوعين من التسجيل، البرنامج بيظبط سعراتك لوحده كل أسبوع.','Weigh in the morning before eating, 2–3× a week. After two weeks the app adjusts your calories automatically every week.')}</div></div>
+ <div class="sec"><h3>🏋️ ${L('التمرين','Training')}</h3><div class="stats"><div><b>${wd.size}</b><span>${L('تمرينة في آخر 30 يوم','workouts in 30 days')}</span></div><div><b>${cycle().w}</b><span>${L('رقم الأسبوع','Week no.')}</span></div></div>
+  ${best.length?`<div class="mut" style="margin:10px 0 4px">${L('أتقل أوزان شلتها:','Heaviest lifts:')}</div>${best.map(([id,w])=>`<div class="fi"><span>${exN(id)}</span><b>${w} ${L('كجم','kg')}</b></div>`).join('')}`:`<div class="mut" style="margin-top:8px">${L('سجّل أوزانك جوه التمارين، وهتلاقي أرقامك القياسية هنا.','Log your sets and your records will show here.')}</div>`}</div>
+ <button class="btn ghost" onclick="DB.tab='setup';render()">✏️ ${L('عدّل بياناتي أو هدفي','Edit my details or goal')}</button></div>`;
  return h;
 }
 let chRO;
 function drawChart(){const s=document.getElementById('wc');if(!s)return;const W=U().wlog.slice(-60);
- const draw=()=>{const w=s.clientWidth,h=s.clientHeight;if(W.length<2){s.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#9aa3af" font-size="13" font-family="Cairo">سجّل وزنك أكتر من مرة عشان يظهرلك الرسم</text>`;return}
-  const v=W.map(x=>x.w),mn=Math.min(...v)-0.5,mx=Math.max(...v)+0.5,X=i=>12+i*(w-24)/(W.length-1),Y=y=>10+(mx-y)/(mx-mn)*(h-34);
-  const pts=W.map((x,i)=>`${X(i)},${Y(x.w)}`).join(' ');
-  s.innerHTML=`<polyline points="${pts}" fill="none" stroke="#ff6a2b" stroke-width="2.5" stroke-linejoin="round"/>${W.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.w)}" r="3.5" fill="#ff6a2b"/>`).join('')}
-  <text x="${w-12}" y="${h-6}" text-anchor="end" fill="#9aa3af" font-size="11">${W[0].d.slice(5)}</text><text x="12" y="${h-6}" fill="#9aa3af" font-size="11">${W[W.length-1].d.slice(5)}</text>
+ const draw=()=>{const w=s.clientWidth,h=s.clientHeight;if(W.length<2){s.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#9aa3af" font-size="13">${L('سجّل وزنك أكتر من مرة عشان يظهرلك الرسم','Log your weight more than once to see the chart')}</text>`;return}
+  const v=W.map(x=>x.w),mn=Math.min(...v)-0.5,mx=Math.max(...v)+0.5,rtl=DB.lang=='ar',X=i=>{const x=12+i*(w-24)/(W.length-1);return rtl?w-x:x},Y=y=>10+(mx-y)/(mx-mn)*(h-34);
+  s.innerHTML=`<polyline points="${W.map((x,i)=>`${X(i)},${Y(x.w)}`).join(' ')}" fill="none" stroke="#ff6a2b" stroke-width="2.5" stroke-linejoin="round"/>${W.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x.w)}" r="3.5" fill="#ff6a2b"/>`).join('')}
+  <text x="${X(0)}" y="${h-6}" text-anchor="${rtl?'end':'start'}" fill="#9aa3af" font-size="11">${W[0].d.slice(5)}</text><text x="${X(W.length-1)}" y="${h-6}" text-anchor="${rtl?'start':'end'}" fill="#9aa3af" font-size="11">${W[W.length-1].d.slice(5)}</text>
   <text x="${X(W.length-1)}" y="${Y(v[v.length-1])-8}" text-anchor="middle" fill="#eef1f5" font-size="12" font-weight="700">${v[v.length-1]}</text>`};
  if(chRO)chRO.disconnect();chRO=new ResizeObserver(draw);chRO.observe(s)}
 
-function tipsHTML(){return `<div class="page">
- <div class="sec"><h3>♾️ إزاي البرنامج دائم؟</h3><p>البرنامج ماشي في دورات كل واحدة 6 أسابيع: 5 أسابيع بتزوّد فيهم، وبعدهم أسبوع تخفيف. والدورات بتتبدل لوحدها بين <b>ضخامة</b> و<b>قوة</b>.</p></div>
- <div class="sec"><h3>🤖 إيه اللي بيحصل لوحده؟</h3><p>• السعرات والبروتين بيتحسبوا من بياناتك، وبيتظبطوا كل ما تسجّل وزن جديد.</p><p>• بعد أسبوعين من تسجيل وزنك، السعرات بتتعدل كل أسبوع حسب نتيجتك.</p><p>• الأسبوع والمرحلة بيتحسبوا من التاريخ.</p><p>• جوه كل تمرين هيقولك امتى تزوّد الوزن.</p></div>
- <div class="sec"><h3>👥 لو حد تاني هيستخدمه</h3><p>• <b>على نفس الموبايل:</b> دوس على اسمك فوق، وبعدين "بروفايل جديد".</p><p>• <b>على موبايله هو:</b> ابعتله الرابط، وهيعمل بروفايله وبياناته تتحفظ عنده.</p></div>
- <div class="sec"><h3>📈 قاعدة التقدم</h3><p>لو كمّلت كل الجولات للحد الأعلى من العدات، زوّد الوزن المرة الجاية.</p></div>
- <div class="sec"><h3>😴 النوم والمية</h3><p>نام 7–8 ساعات، واشرب كمية المية اللي في تاب الأكل.</p></div>
- <div class="sec"><h3>⚠️ الأمان</h3><p>الألم الحاد في المفصل غير تعب العضلة. لو حسيت بيه، وقف التمرين وبدّله. ولو عندك أي مشكلة صحية، استشير دكتور قبل ما تبدأ أي نظام أكل.</p></div>
- <button class="btn ghost" onclick="if(this.dataset.c){U().swaps={};save();render()}else{this.dataset.c=1;this.textContent='متأكد؟ دوس تاني للتأكيد'}">رجّع كل التمارين للأصل</button></div>`}
+function tipsHTML(){const S=(t,b)=>`<div class="sec"><h3>${t}</h3>${b.map(x=>`<p>${x}</p>`).join('')}</div>`;return `<div class="page">`+
+ S('♾️ '+L('إزاي البرنامج دائم؟','Why is it ongoing?'),[L('دورات كل واحدة 6 أسابيع: 5 أسابيع بتزوّد فيهم، وبعدهم أسبوع تخفيف. والدورات بتتبدل لوحدها بين <b>ضخامة</b> و<b>قوة</b>.','6-week cycles: 5 weeks of progression then a deload, alternating automatically between <b>hypertrophy</b> and <b>strength</b>.')])+
+ S('🤖 '+L('إيه اللي بيحصل لوحده؟','What is automatic?'),[L('• السعرات والبروتين بيتحسبوا من بياناتك، وبيتظبطوا مع كل وزن جديد.','• Calories and protein come from your details and update with every new weight.'),L('• بعد أسبوعين من تسجيل وزنك، السعرات بتتعدل كل أسبوع حسب نتيجتك.','• After two weeks of weigh-ins, calories adjust weekly based on your results.'),L('• الأسبوع والمرحلة بيتحسبوا من التاريخ.','• Week and phase are calculated from the date.'),L('• جوه كل تمرين هيقولك امتى تزوّد الوزن.','• Each exercise tells you when to add weight.')])+
+ S('📷 '+L('فحص الأكل','Food scanning'),[L('• <b>جدول القيم على العبوة:</b> قراءة مجانية جوه الموبايل. صوّر الجدول قريب وفي نور كويس، واتأكد من الأرقام.','• <b>Nutrition label:</b> free on-device reading. Shoot close and well-lit, then check the numbers.'),L('• <b>صورة طبق:</b> محتاج مفتاح Gemini المجاني، تحطه من قايمة اسمك. ولما يبقى فيه مفتاح، العبوات كمان بتتقري بيه بدقة أعلى.','• <b>Meal photo:</b> needs a free Gemini key (from your name menu). With a key, labels are read by AI too, more accurately.'),L('• التقييم بيبص على السكر والدهون المشبعة والملح والبروتين، وعلى سعراتك الفاضلة النهارده، وعلى هدفك.','• The verdict looks at sugar, saturated fat, salt, protein, your calories left today and your goal.')])+
+ S('👥 '+L('لو حد تاني هيستخدمه','For other people'),[L('• <b>على نفس الموبايل:</b> دوس على اسمك فوق، وبعدين "بروفايل جديد".','• <b>Same phone:</b> tap your name, then "New profile".'),L('• <b>على موبايله هو:</b> ابعتله الرابط، وهيعمل بروفايله وبياناته تتحفظ عنده.','• <b>Their own phone:</b> send them the link, their data stays on their phone.')])+
+ S('⚠️ '+L('الأمان','Safety'),[L('الألم الحاد في المفصل غير تعب العضلة. لو حسيت بيه وقف التمرين وبدّله. ولو عندك أي مشكلة صحية، استشير دكتور قبل ما تبدأ أي نظام أكل.','Sharp joint pain is not muscle fatigue: stop and swap the exercise. If you have any health condition, check with a doctor before starting a diet.')])+
+ `<button class="btn ghost" onclick="if(this.dataset.c){U().swaps={};save();render()}else{this.dataset.c=1;this.textContent='${L('متأكد؟ دوس تاني للتأكيد','Sure? Tap again')}'}">${L('رجّع كل التمارين للأصل','Reset all swaps')}</button></div>`}
 
 // ================== التايمر ==================
 let tI=null;
 function startTimer(sec){
  clearInterval(tI);const b=document.getElementById('tbtn');let r=sec;
- const f=()=>{b.textContent='⏳ '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')+'  (إيقاف)';if(r--<=0){clearInterval(tI);b.textContent='✅ يلا الجولة الجاية!';try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}setTimeout(()=>b.textContent='⏱ راحة 2:00',4000);b.onclick=()=>startTimer(120)}};
- f();tI=setInterval(f,1000);b.onclick=()=>{clearInterval(tI);b.textContent='⏱ راحة 2:00';b.onclick=()=>startTimer(120)};
+ const idle=()=>{tI=null;b.textContent=L('⏱ راحة 2:00','⏱ Rest 2:00');b.onclick=()=>startTimer(120)};
+ const f=()=>{b.textContent='⏳ '+Math.floor(r/60)+':'+String(r%60).padStart(2,'0')+L('  (إيقاف)','  (stop)');if(r--<=0){clearInterval(tI);b.textContent=L('✅ يلا الجولة الجاية!','✅ Next set!');try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}setTimeout(idle,4000)}};
+ f();tI=setInterval(f,1000);b.onclick=()=>{clearInterval(tI);idle()};
 }
 render();
 </script>
+
 
 
 </body>
