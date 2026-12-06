@@ -1,6 +1,6 @@
 {
- "name": "برنامج الجيم",
- "short_name": "الجيم",
+ "name": "Wolve GYM",
+ "short_name": "Wolve GYM",
  "start_url": "./",
  "display": "standalone",
  "background_color": "#0d0f12",
