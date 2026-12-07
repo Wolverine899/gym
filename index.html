@@ -44,7 +44,7 @@ h1 span{color:var(--acc)}
 .swap{flex:0 0 auto;width:42px;height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:19px;cursor:pointer}
 .num{position:absolute;top:-7px;inset-inline-start:-5px;background:var(--acc);color:#fff;width:22px;height:22px;border-radius:50%;font-size:12px;font-weight:800;display:grid;place-items:center}
 .sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;z-index:20}
-.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;border-top:1px solid var(--line);z-index:21;transform:translateY(105%);transition:transform .25s ease;padding-bottom:30px}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:92vh;max-height:88dvh;overflow-y:auto;background:var(--bg);border-radius:22px 22px 0 0;border-top:1px solid var(--line);z-index:21;transform:translateY(105%);transition:transform .25s ease;padding-bottom:calc(20px + env(safe-area-inset-bottom))}
 .sheet.open{transform:none}
 .sheet-bg.open{display:block}
 .handle{width:44px;height:5px;background:var(--line);border-radius:3px;margin:10px auto}
@@ -131,6 +131,35 @@ details summary{cursor:pointer;padding:4px 0}
 .nfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}.nfg label span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
 .verd{border:2px solid;border-radius:16px;padding:12px 14px;margin:6px 0}.vt{font-size:20px;font-weight:800}.vw{font-size:14px;line-height:1.8}
 .ltr{direction:ltr;unicode-bidi:isolate}
+.tbar{display:flex;gap:8px;align-items:center;padding:0 16px 8px}
+.dchip{position:relative;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.dchip input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.wds{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:10px}.wds i{font-style:normal;height:26px;border-radius:7px;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.05);color:var(--mut)}
+.wds i.on{background:rgba(255,106,43,.25);color:#fff}.wds i.now{outline:2px solid var(--acc2)}
+.restc{margin:8px 16px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center}
+.rbig{font-size:52px;line-height:1.1}.rt{font-size:22px;font-weight:800;margin:6px 0}
+.prog{margin:0 16px 10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px}.pt{display:flex;justify-content:space-between;font-size:14px;margin-bottom:2px}
+.donec{margin:0 16px 10px;background:rgba(51,209,122,.12);border:1px solid rgba(51,209,122,.4);border-radius:14px;padding:10px 14px;font-weight:700}
+.acts{display:flex;flex-direction:column;gap:6px}
+.chk{width:42px;height:42px;border-radius:50%;border:2px solid var(--line);background:transparent;color:transparent;font-size:20px;font-weight:800;cursor:pointer}
+.chk.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.ex .swap{width:42px;height:34px;font-size:16px}
+.btn.fin{background:var(--ok)}.btn:disabled{opacity:.4}
+.set{grid-template-columns:28px 1fr 1fr 46px!important}.set.hd{font-size:12px;color:var(--mut)}
+.set.ok input{border-color:var(--ok);background:rgba(51,209,122,.1)}
+.sok{height:42px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mut);font-size:18px;font-weight:800}
+.set.ok .sok{background:var(--ok);color:#fff;border-color:var(--ok)}
+.sfoot{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom));display:flex;gap:8px;padding:10px 16px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 25%);margin-top:6px}
+.sfoot .btn{margin:0}.sfoot .btn.ghost{flex:0 0 38%}
+#toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-80px);background:#1f2a22;border:1px solid var(--ok);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;z-index:40;transition:transform .25s}
+#toast.on{transform:translate(-50%,0)}
+.wat{margin-top:12px}.cups{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.cups i{width:22px;height:28px;border:2px solid #4aa3ff;border-radius:3px 3px 7px 7px;cursor:pointer}.cups i.on{background:#4aa3ff}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal b{font-size:11px;color:var(--mut);font-weight:600}.cal i{font-style:normal;aspect-ratio:1;display:grid;place-items:center;border-radius:9px;font-size:13px;cursor:pointer}
+.cal i.pl{background:var(--card2)}.cal i.dn{background:var(--acc);color:#fff;font-weight:800}.cal i.miss{box-shadow:inset 0 0 0 1.5px #e5484d}.cal i.td{outline:2px solid var(--acc2)}
+.calnav{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--txt)}.calnav button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--card2);color:var(--txt)}
+details.sec summary{list-style:none}details.sec ol,details.sec ul{margin-top:8px}
 .credit{color:var(--mut);font-size:11.5px;text-align:center;padding:16px;line-height:1.6}
 .credit a{color:var(--mut)}
 .warm{font-size:13.5px}
@@ -138,7 +167,7 @@ details summary{cursor:pointer;padding:4px 0}
 </head>
 <body>
 <header class="hdr"><div>
-  <h1 style="direction:ltr;text-align:right">Wolve <span>GYM</span> 💪</h1>
+  <h1><bdi>Wolve <span>GYM</span></bdi> 💪</h1>
   <div class="sub" id="sub"></div></div><div id="who" class="whob"></div>
 </header>
 <div class="tabs" id="tabs"></div>
@@ -497,7 +526,7 @@ function render(){
  renderTabs();const v=document.getElementById('view');
  if(DB.tab=='new'||!U()){v.innerHTML=setupHTML(null);return}
  if(DB.tab=='setup'){v.innerHTML=setupHTML(U());return}
- autoAdjust(U());
+ fixP(U());autoAdjust(U());
  v.innerHTML=({tips:tipsHTML,plans:plansHTML,food:foodHTML,prog:progHTML,train:trainHTML}[DB.tab]||trainHTML)();
  if(DB.tab=='prog')drawChart();
 }
@@ -516,15 +545,16 @@ function setupHTML(p){
   <div class="fl"><label>${L('هدفك','Your goal')}</label>${r('goal',GOALS,q.goal)}</div>
   <div class="fl"><label>${L('حركتك اليومية برة الجيم','Daily activity outside the gym')}</label>${r('act',ACTS,q.act)}</div>
   <div class="fl"><label>${L('مستواك في التمرين','Training level')}</label>${r('lvl',LVLS,q.lvl)}</div>
-  <div class="fl"><label>${L('كام يوم تقدر تتمرن في الأسبوع؟','Training days per week')}</label>${r('days',{2:'2',3:'3',4:'4',5:'5',6:'6'},q.days)}</div>
+  <div class="fl"><label>${L('أيام التمرين في الأسبوع (اختار الأيام)','Training days (pick the weekdays)')}</label><div class="rg">${WD.map((w,i)=>`<label><input type="checkbox" name="wd" value="${i}" ${(q.sched||DEF_SCHED[q.days]||[]).includes(i)?'checked':''}><span>${pick2(w)}</span></label>`).join('')}</div><div class="mut" style="margin-top:4px">${L('من يومين لـ 6 أيام. التطبيق هيعرض تمرين اليوم لوحده.','2 to 6 days. The app shows each day’s workout automatically.')}</div></div>
   <div class="fl"><label>${L('كام وجبة في اليوم؟','Meals per day')}</label>${r('meals',{3:'3',4:'4',5:'5'},q.meals)}</div>
   <button class="btn" type="submit">${p?L('احفظ التعديلات','Save changes'):L('اعمل خطتي 🚀','Build my plan 🚀')}</button>
   ${p||Object.keys(DB.P).length?`<button class="btn ghost" type="button" onclick="DB.tab='train';render()">${L('إلغاء','Cancel')}</button>`:''}
  </form></div>`;
 }
 function saveProfile(id){
- const f=Object.fromEntries(new FormData(document.getElementById('sf')));
- const d={name:f.name.trim(),sex:f.sex,age:+f.age,w:+f.w,h:+f.h,goal:f.goal,act:+f.act,lvl:f.lvl,days:f.days,meals:+f.meals};
+ const fd=new FormData(document.getElementById('sf')),f=Object.fromEntries(fd),sched=fd.getAll('wd').map(Number).sort();
+ if(sched.length<2||sched.length>6){toast(L('اختار من يومين لـ 6 أيام','Pick 2 to 6 days'));return}
+ const d={name:f.name.trim(),sex:f.sex,age:+f.age,w:+f.w,h:+f.h,goal:f.goal,act:+f.act,lvl:f.lvl,days:String(sched.length),sched,meals:+f.meals};
  if(id&&DB.P[id]){const p=DB.P[id],re=p.days!=d.days||p.lvl!=d.lvl;Object.assign(p,d);if(re)p.split=recSplit(p);if(!p.wlog.length||p.wlog[p.wlog.length-1].w!=d.w)logWeight(p,d.w)}
  else{id='u'+Date.now();DB.P[id]=Object.assign(d,{split:null,start:today(),wkAdj:0,day:{},swaps:{},hist:{},done:{},food:{},wlog:[],adj:0,adjWk:-1,adjMsg:'',custom:[],seed:0});DB.P[id].split=recSplit(DB.P[id]);logWeight(DB.P[id],d.w);DB.welcome=1}
  DB.cur=id;DB.tab=DB.welcome?'prog':'train';save();render();scrollTo(0,0);
@@ -549,24 +579,123 @@ function restore(){try{const p=JSON.parse(decodeURIComponent(escape(atob(documen
 function delProfile(b){if(!b.dataset.c){b.dataset.c=1;b.textContent=L('متأكد؟ كل بياناته هتتمسح. دوس تاني','Sure? All data will be deleted. Tap again');return}delete DB.P[DB.cur];DB.cur=Object.keys(DB.P)[0];save();closeSheet();render()}
 
 // ---------- التمرين ----------
+const WD=[['أحد','Sun'],['اتنين','Mon'],['تلات','Tue'],['أربع','Wed'],['خميس','Thu'],['جمعة','Fri'],['سبت','Sat']];
+const DEF_SCHED={2:[0,3],3:[0,2,4],4:[0,1,3,4],5:[0,1,2,3,4],6:[0,1,2,3,4,5]};
+let tdate=today();
+function fixP(p){
+ if(!p.sched||!p.sched.length)p.sched=DEF_SCHED[p.days]||DEF_SCHED[3];
+ if(!p.sessions)p.sessions=[];if(!p.water)p.water={};if(!p.recent)p.recent=[];if(!p.dayOv)p.dayOv={};
+ if(!p.done||Object.keys(p.done).some(k=>k.includes('|')))p.done={};
+}
+const wdOf=d=>pdate(d).getDay();
+function sessOn(p,d){return p.sessions.find(s=>s.d==d&&s.sp==p.split)}
+function autoDay(p,d){
+ const keys=Object.keys(SPL[p.split].days);
+ if(p.dayOv[d]&&keys.includes(p.dayOv[d]))return p.dayOv[d];
+ const s=sessOn(p,d);if(s)return s.day;
+ const prev=p.sessions.filter(x=>x.sp==p.split&&x.d<d).sort((a,b)=>a.d<b.d?-1:1).pop();
+ if(!prev)return keys[0];
+ return keys[(keys.indexOf(prev.day)+1)%keys.length];
+}
+function nextTrainDate(p,from){const d=pdate(from);for(let i=1;i<=7;i++){d.setDate(d.getDate()+1);if(p.sched.includes(d.getDay()))return dstr(d)}return null}
+const isDone=(p,k)=>!!(p.done[tdate]&&p.done[tdate][k]);
+function setDone(p,k,v){(p.done[tdate]=p.done[tdate]||{})[k]=v;const ks=Object.keys(p.done).sort();while(ks.length>60)delete p.done[ks.shift()]}
+function dateLbl(d){if(d==today())return L('النهارده','Today');const dd=ddiff(d,today());if(dd==1)return L('امبارح','Yesterday');return pick2(WD[wdOf(d)])+' '+d.slice(5).replace('-','/')}
+
 function trainHTML(){
- const p=U(),sp=p.split,P=SPL[sp],keys=Object.keys(P.days);
- if(!p.day[sp]||!P.days[p.day[sp]])p.day[sp]=keys[0];
- const d=p.day[sp],cy=cycle(),ph=PH[cy.ph];
- let h=`<div class="cyc ${cy.ph}"><div><b>${sN(P)}</b> · ${L('الدورة','Cycle')} ${cy.c} · ${L('أسبوع','week')} ${cy.wi} ${L('من','of')} 6</div><div class="phn">${L('مرحلة','Phase')}: ${pick2(ph.n)}</div>
-  <div class="wk"><button onclick="adjW(-1)">−</button><span>${L('الأسبوع','Week')} ${cy.w}</span><button onclick="adjW(1)">+</button></div></div>`;
- if(cy.ph=='dl')h+=`<div class="info">🌙 ${L('<b>أسبوع تخفيف:</b> استخدم حوالي 60% من أوزانك المعتادة. جسمك محتاج يرتاح عشان يكمّل الدورة الجاية أقوى.','<b>Deload week:</b> use about 60% of your usual weights so you recover and come back stronger.')}</div>`;
- h+=`<div class="days">${keys.map(k=>`<button class="day ${k==d?'on':''}" onclick="U().day['${sp}']='${k}';save();render()">${dT(P.days[k])}</button>`).join('')}</div>`;
- h+=`<div class="info">📅 ${L(P.sch,P.schE)}<br>⏱ <b>${L('الراحة','Rest')}:</b> ${pick2(ph.rest)}<br>🔥 <b>${L('التسخين','Warm-up')}:</b> ${L('5 دقايق كارديو + تحريك مفاصل + سِت خفيف.','5 min cardio + joint mobility + a light set.')}${p.goal=='cut'||p.goal=='recomp'?`<br>🏃 <b>${L('كارديو بعد التمرين','Cardio after training')}:</b> ${L('20–25 دقيقة مشاية مايلة.','20–25 min incline walk.')}`:''}</div><div class="list">`;
- P.days[d].ex.forEach((e,i)=>{
-  const id=curEx(sp,d,i),k=slotKey(sp,d,i),dn=p.done[today()+'|'+k];
+ const p=U();fixP(p);const sp=p.split,P=SPL[sp],keys=Object.keys(P.days);
+ const d=autoDay(p,tdate),cy=cycle(),ph=PH[cy.ph],sess=sessOn(p,tdate);
+ const rest=!p.sched.includes(wdOf(tdate))&&!sess&&!p.dayOv[tdate]&&!p.forceTrain?.[tdate];
+ let h=`<div class="tbar"><label class="dchip">📅 ${dateLbl(tdate)} ▾<input type="date" max="${today()}" value="${tdate}" onchange="if(this.value){tdate=this.value>today()?today():this.value;render()}"></label>
+  ${tdate!=today()?`<button class="mini" style="margin:0" onclick="tdate=today();render()">${L('ارجع للنهارده','Back to today')}</button>`:''}</div>`;
+ h+=`<div class="cyc ${cy.ph}"><div><b>${sN(P)}</b> · ${L('الدورة','Cycle')} ${cy.c} · ${L('أسبوع','week')} ${cy.wi} ${L('من','of')} 6</div><div class="phn">${L('مرحلة','Phase')}: ${pick2(ph.n)}</div>
+  <div class="wk"><button onclick="adjW(-1)">−</button><span>${L('الأسبوع','Week')} ${cy.w}</span><button onclick="adjW(1)">+</button></div>
+  <div class="wds">${WD.map((w,i)=>`<i class="${p.sched.includes(i)?'on':''} ${i==wdOf(tdate)?'now':''}">${pick2(w).slice(0,DB.lang=='en'?2:4)}</i>`).join('')}</div></div>`;
+ if(rest){
+  const nx=nextTrainDate(p,tdate);
+  return h+`<div class="restc"><div class="rbig">😴</div><div class="rt">${L('النهارده يوم راحة','Rest day today')}</div>
+   <div class="mut">${L('العضلة بتكبر وانت مرتاح. اشرب مية كويس ونام بدري.','Muscles grow while you rest. Hydrate and sleep well.')}</div>
+   ${nx?`<div class="adv" style="margin-top:10px">${L('تمرينك الجاي','Next workout')}: <b>${dT(P.days[autoDay(p,nx)])}</b> · ${dateLbl(nx)}</div>`:''}
+   <button class="btn ghost" onclick="(U().forceTrain=U().forceTrain||{})[tdate]=1;save();render()">💪 ${L('هتمرن برضه','Train anyway')}</button></div>`;
+ }
+ if(cy.ph=='dl')h+=`<div class="info">🌙 ${L('<b>أسبوع تخفيف:</b> استخدم حوالي 60% من أوزانك المعتادة.','<b>Deload week:</b> use about 60% of your usual weights.')}</div>`;
+ h+=`<div class="days">${keys.map(k=>`<button class="day ${k==d?'on':''}" onclick="U().dayOv[tdate]='${k}';save();render()">${dT(P.days[k])}</button>`).join('')}</div>`;
+ const ex=P.days[d].ex,nd=ex.filter((e,i)=>isDone(p,slotKey(sp,d,i))).length;
+ h+=`<div class="prog"><div class="pt"><b>${dT(P.days[d])}</b><span>${nd} / ${ex.length} ${L('تمارين','exercises')}</span></div><div class="mbb"><i style="width:${nd/ex.length*100}%;background:var(--ok)"></i></div></div>`;
+ if(sess)h+=`<div class="donec">🏆 ${L('خلّصت تمرين النهارده!','Workout completed!')} <span class="mut">${sess.dur?sess.dur+' '+L('دقيقة','min')+' · ':''}${sess.vol?Math.round(sess.vol).toLocaleString()+' '+L('كجم حجم','kg volume'):''}</span></div>`;
+ h+=`<div class="info">⏱ <b>${L('الراحة','Rest')}:</b> ${pick2(ph.rest)} · ${L('التايمر بيشتغل لوحده لما تعلّم على الجولة.','The timer starts by itself when you tick a set.')}<br>🔥 <b>${L('التسخين','Warm-up')}:</b> ${L('5 دقايق كارديو + تحريك مفاصل + سِت خفيف.','5 min cardio + mobility + a light set.')}${p.goal=='cut'||p.goal=='recomp'?`<br>🏃 <b>${L('كارديو بعد التمرين','Cardio after')}:</b> ${L('20–25 دقيقة مشاية مايلة.','20–25 min incline walk.')}`:''}</div><div class="list">`;
+ ex.forEach((e,i)=>{
+  const id=curEx(sp,d,i),k=slotKey(sp,d,i),dn=isDone(p,k),T=todaySets(id),ns=T.filter(s=>s&&s.ok).length,tot=parseInt(scheme(id,e[1]))||3;
   h+=`<div class="ex ${dn?'done':''}" onclick="openEx('${sp}','${d}',${i})"><div class="num">${i+1}</div><div class="thumb">${pics(id)}</div>
-   <div class="meta"><div class="nm">${exN(id)}</div>${DB.lang=='ar'?`<div class="en">${EX[id].en}</div>`:''}<span class="sr">${scheme(id,e[1])}</span>${e[1]=='m'?`<span class="tg">${L('أساسي','Main')}</span>`:''}</div>
-   <button class="swap" onclick="event.stopPropagation();openSwap('${sp}','${d}',${i})" aria-label="swap">🔁</button></div>`;
+   <div class="meta"><div class="nm">${exN(id)}</div>${DB.lang=='ar'?`<div class="en">${EX[id].en}</div>`:''}<span class="sr">${scheme(id,e[1])}</span>${e[1]=='m'?`<span class="tg">${L('أساسي','Main')}</span>`:''}${ns&&!dn?`<span class="tg" style="color:var(--ok)">${ns}/${tot}</span>`:''}</div>
+   <div class="acts"><button class="chk ${dn?'on':''}" onclick="event.stopPropagation();toggleDone('${k}')" aria-label="done">✓</button><button class="swap" onclick="event.stopPropagation();openSwap('${sp}','${d}',${i})" aria-label="swap">🔁</button></div></div>`;
  });
- return h+'</div>';
+ h+=`</div><div style="padding:14px 12px 0"><button class="btn fin" ${nd?'':'disabled'} onclick="finishWorkout('${d}')">🏁 ${sess?L('حدّث التمرين','Update workout'):L('خلّصت التمرين','Finish workout')}</button>${nd?'':`<div class="mut" style="text-align:center;margin-top:6px">${L('علّم ✓ على التمارين اللي خلصتها','Tick ✓ the exercises you finished')}</div>`}</div>`;
+ return h;
 }
 function adjW(n){const p=U();p.wkAdj=(p.wkAdj||0)+n;if(weekNo()<1)p.wkAdj-=n;save();render()}
+function toggleDone(k){const p=U();setDone(p,k,!isDone(p,k));save();render();if(isDone(p,k))toast('✓ '+L('اتسجل','Logged'))}
+function finishWorkout(d){
+ const p=U(),sp=p.split,ex=SPL[sp].days[d].ex;let vol=0,first=null,last=null;const ids=[];
+ ex.forEach((e,i)=>{const id=curEx(sp,d,i);if(isDone(p,slotKey(sp,d,i)))ids.push(id);todaySets(id).forEach(s=>{if(s&&s.ok){vol+=(+s.w||0)*(+s.r||0);if(s.t){first=Math.min(first??s.t,s.t);last=Math.max(last??s.t,s.t)}}})});
+ const dur=first&&last&&last>first?Math.round((last-first)/60000)+5:null;
+ p.sessions=p.sessions.filter(s=>!(s.d==tdate&&s.sp==sp));p.sessions.push({d:tdate,sp,day:d,ex:ids,vol,dur});
+ if(p.sessions.length>400)p.sessions.shift();delete p.dayOv[tdate];p.dayOv[tdate]=d;save();render();scrollTo(0,0);
+ const nx=nextTrainDate(p,tdate);
+ openSheet(`<div class="dt" style="text-align:center"><div class="rbig">🏆</div><h2>${L('عاش يا بطل!','Great job!')}</h2>
+  <div class="stats" style="margin-top:12px"><div><b>${ids.length}</b><span>${L('تمارين','exercises')}</span></div><div><b>${Math.round(vol).toLocaleString()}</b><span>${L('كجم حجم','kg volume')}</span></div>${dur?`<div><b>${dur}</b><span>${L('دقيقة','min')}</span></div>`:''}<div><b>${p.sessions.filter(s=>ddiff(s.d,today())<30).length}</b><span>${L('تمرينة في 30 يوم','in 30 days')}</span></div></div>
+  ${nx?`<div class="adv" style="margin-top:12px">${L('تمرينك الجاي','Next workout')}: <b>${dT(SPL[sp].days[autoDay(p,nx)])}</b> · ${dateLbl(nx)}</div>`:''}
+  <button class="btn" onclick="closeSheet()">${L('تمام','Done')}</button></div>`);
+}
+function lastSession(id){const H=(U().hist[id]||[]).filter(s=>s.d<tdate&&s.sets.some(x=>x&&x.w));return H[H.length-1]}
+function todaySets(id){const T=(U().hist[id]||[]).find(s=>s.d==tdate);return T?T.sets:[]}
+function advice(id,sr){
+ const Ls=lastSession(id);if(!Ls)return `<div class="adv">${L('أول مرة؟ ابدأ بوزن خفيف واتعلم الحركة.','First time? Start light and learn the movement.')}</div>`;
+ const top=parseInt((sr.match(/(\d+)(?!.*\d)/)||[])[1]),S=Ls.sets.filter(x=>x&&x.w),all=S.every(x=>parseInt(x.r)>=top);
+ return `<div class="adv"><b>${L('آخر مرة','Last time')} (${dateLbl(Ls.d)}):</b> <span class="ltr">${S.map(x=>`${esc(x.w)}×${esc(x.r||'?')}`).join('  ·  ')}</span><br>${cycle().ph=='dl'?'🌙 '+L('أسبوع تخفيف: حوالي 60% من الوزن ده.','Deload: ~60% of that weight.'):all?'🔼 <b>'+L('كمّلت كل العدات، زوّد الوزن','You hit all reps, add weight')+'</b> '+L('(الوزن المقترح متكتب تحت)','(suggested weight filled below)'):'➡️ '+L('نفس الوزن وحاول تزوّد عدة أو اتنين.','Same weight, aim for 1–2 more reps.')}</div>`;
+}
+function suggestW(id,sr){const Ls=lastSession(id);if(!Ls)return '';const S=Ls.sets.filter(x=>x&&x.w);if(!S.length)return '';const w=Math.max(...S.map(x=>+x.w||0));
+ if(cycle().ph=='dl')return Math.round(w*0.6/2.5)*2.5;const top=parseInt((sr.match(/(\d+)(?!.*\d)/)||[])[1]);
+ return S.every(x=>parseInt(x.r)>=top)?w+(EX[id].g.match(/squat|hinge|single/)?2.5:(w>=20?2:1)):w}
+let curSlot=null;
+function openEx(sp,d,i){
+ const p=U(),id=curEx(sp,d,i),type=SPL[sp].days[d].ex[i][1],sr=scheme(id,type),k=slotKey(sp,d,i);curSlot={sp,d,i};
+ const sets=parseInt(sr)||3,T=todaySets(id),sw=suggestW(id,sr),repT=(sr.match(/(\d+)(?!.*\d)/)||[])[1]||'';
+ let rows='';for(let s=0;s<sets;s++){const r=T[s]||{};rows+=`<div class="set ${r.ok?'ok':''}" id="st${s}"><span>${s+1}</span><input inputmode="decimal" placeholder="${sw||L('كجم','kg')}" value="${esc(r.w||'')}" onchange="logSet('${id}',${s},'w',this.value)"><input inputmode="numeric" placeholder="${repT||L('عدات','reps')}" value="${esc(r.r||'')}" onchange="logSet('${id}',${s},'r',this.value)"><button class="sok" onclick="tickSet('${id}',${s},${sets},'${type}','${k}')">✓</button></div>`}
+ const ex=SPL[sp].days[d].ex,hasNext=i<ex.length-1;
+ openSheet(`<div class="dt"><div class="anim">${pics(id)}<span class="lbl">${L('بداية ↔ نهاية الحركة','start ↔ end')}</span></div>
+  <h2>${exN(id)}</h2>${DB.lang=='ar'?`<div class="en" style="color:var(--mut);direction:ltr;text-align:right">${EX[id].en}</div>`:''}
+  <div class="chips"><span class="chip" style="color:var(--acc2)">${sr}</span>${exM(id).map(m=>`<span class="chip">${m}</span>`).join('')}</div>
+  <div class="sec"><h3>📝 ${L('الجولات','Sets')} <span class="mut">${L('— اكتب الوزن والعدات ودوس ✓','— enter weight & reps, tap ✓')}</span></h3>${advice(id,sr)}
+   <div class="set hd"><span>#</span><span>${L('الوزن كجم','Weight kg')}</span><span>${L('العدات','Reps')}</span><span></span></div><div class="log">${rows}</div></div>
+  <div class="vids"><a class="vbtn" href="${yt(EX[id].en+' proper form tutorial')}" target="_blank" rel="noopener">▶ ${L('فيديو شرح','Video tutorial')}</a><a class="vbtn alt" href="${yt('طريقة أداء تمرين '+EX[id].n+' '+EX[id].en)}" target="_blank" rel="noopener">▶ ${L('شرح بالعربي','Arabic video')}</a></div>
+  <details class="sec"><summary><b>✅ ${L('طريقة الأداء','How to do it')}</b></summary><ol>${exS(id).map(a=>`<li>${esc(a)}</li>`).join('')}</ol></details>
+  <details class="sec"><summary><b>❌ ${L('أخطاء شائعة','Common mistakes')}</b></summary><ul>${exX(id).map(a=>`<li>${a}</li>`).join('')}</ul></details>
+  <div class="sec"><h3>💡 ${L('نصيحة','Tip')}</h3><div style="line-height:1.8;font-size:14.5px">${exT(id)}</div></div>
+  <button class="btn ghost" onclick="openSwap('${sp}','${d}',${i})">🔁 ${L('بدّل بتمرين تاني','Swap exercise')}</button></div>
+  <div class="sfoot"><button class="btn ${isDone(p,k)?'ghost':''}" id="dnb" onclick="toggleDone('${k}');closeSheet()">${isDone(p,k)?'↩ '+L('شيل العلامة','Unmark'):'✓ '+L('خلصت التمرين','Exercise done')}</button>${hasNext?`<button class="btn ghost" onclick="openEx('${sp}','${d}',${i+1})">${L('الجاي','Next')} ${DB.lang=='en'?'→':'←'}</button>`:''}</div>`);
+}
+function logSet(id,s,f,v){const p=U();p.hist[id]=p.hist[id]||[];let T=p.hist[id].find(x=>x.d==tdate);if(!T){T={d:tdate,sets:[]};p.hist[id].push(T);p.hist[id].sort((a,b)=>a.d<b.d?-1:1)}T.sets[s]=T.sets[s]||{};T.sets[s][f]=v;if(p.hist[id].length>80)p.hist[id].shift();save()}
+function tickSet(id,s,n,type,k){
+ const row=document.getElementById('st'+s),[wi,ri]=row.querySelectorAll('input');
+ if(!wi.value){const pw=s>0?(todaySets(id)[s-1]||{}).w:'';const v=pw||(!isNaN(+wi.placeholder)?wi.placeholder:'');if(v){wi.value=v;logSet(id,s,'w',v)}}
+ if(!ri.value&&ri.placeholder&&!isNaN(+ri.placeholder)){ri.value=ri.placeholder;logSet(id,s,'r',ri.value)}
+ const T=todaySets(id),on=!(T[s]&&T[s].ok);logSet(id,s,'ok',on);if(on)logSet(id,s,'t',Date.now());row.classList.toggle('ok',on);
+ const all=[...Array(n).keys()].every(j=>{const x=todaySets(id)[j];return x&&x.ok});
+ const p=U();
+ if(all&&!isDone(p,k)){setDone(p,k,true);save();toast('💪 '+L('خلصت التمرين ده!','Exercise complete!'));const b=document.getElementById('dnb');if(b){b.className='btn ghost';b.textContent='↩ '+L('شيل العلامة','Unmark')}}
+ else if(on){const ph=cycle().ph;startTimer(ph=='dl'?90:type=='m'?(ph=='str'?180:120):90)}
+ render();
+}
+function openSwap(sp,d,i){
+ const cur=curEx(sp,d,i),g=EX[cur].g,orig=SPL[sp].days[d].ex[i][0],alts=Object.keys(EX).filter(k=>EX[k].g==g);
+ openSheet(`<div class="dt"><h2>${L('بدّل التمرين','Swap exercise')}</h2><div class="mut">${L('بدائل لنفس العضلة','Alternatives for the same muscle')}: ${L(G[g],GE[g])}</div>
+ ${alts.map(a=>`<div class="alt-item ${a==cur?'cur':''}" onclick="doSwap('${sp}','${d}',${i},'${a}')"><div class="thumb">${pics(a)}</div><div class="meta"><div class="nm">${exN(a)}${a==orig?` <span class="mut">(${L('الأصلي','original')})</span>`:''}</div>${DB.lang=='ar'?`<div class="en mut" style="direction:ltr;text-align:right">${EX[a].en}</div>`:''}</div>${a==cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`);
+}
+function doSwap(sp,d,i,a){const p=U(),k=slotKey(sp,d,i);if(a==SPL[sp].days[d].ex[i][0])delete p.swaps[k];else p.swaps[k]=a;save();closeSheet();render()}
+let toastT;
+function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),1800)}
+
 function plansHTML(){
  const p=U(),rec=recSplit(p);
  let h=`<div class="page"><div class="info" style="margin:4px 0 12px">${L('البرنامج <b>دائم</b>، ماشي في دورات كل واحدة 6 أسابيع: 5 أسابيع بتزوّد فيهم + أسبوع تخفيف. والدورات بتتبدل لوحدها بين <b>ضخامة</b> و<b>قوة</b>. علامة ⭐ معناها البرنامج المقترح ليك.','The program is <b>ongoing</b>: 6-week cycles (5 progression weeks + 1 deload) that automatically alternate between <b>hypertrophy</b> and <b>strength</b>. ⭐ marks the program recommended for you.')}</div>`;
@@ -579,36 +708,6 @@ function plansHTML(){
 }
 function openSheet(h){const s=document.getElementById('sheet');s.innerHTML='<div class="handle"></div><button class="close" onclick="closeSheet()">✕</button>'+h;s.scrollTop=0;s.classList.add('open');document.getElementById('bg').classList.add('open')}
 function closeSheet(){document.getElementById('sheet').classList.remove('open');document.getElementById('bg').classList.remove('open')}
-function lastSession(id){const H=(U().hist[id]||[]).filter(s=>s.d!=today()&&s.sets.some(x=>x&&x.w));return H[H.length-1]}
-function advice(id,sr){
- const Ls=lastSession(id);if(!Ls)return `<div class="adv">${L('أول مرة؟ ابدأ بوزن خفيف واتعلم الحركة، وسجّل أوزانك تحت.','First time? Start light, learn the movement and log your sets below.')}</div>`;
- const top=parseInt((sr.match(/(\d+)(?!.*\d)/)||[])[1]),S=Ls.sets.filter(x=>x&&x.w),all=S.every(x=>parseInt(x.r)>=top);
- return `<div class="adv"><b>${L('آخر مرة','Last time')} (${esc(Ls.d)}):</b> <span class="ltr">${S.map(x=>`${esc(x.w)}×${esc(x.r||'?')}`).join('  ·  ')}</span><br>${cycle().ph=='dl'?'🌙 '+L('أسبوع تخفيف: خليك على حوالي 60% من الوزن ده.','Deload: use ~60% of that weight.'):all?'🔼 <b>'+L('كمّلت كل العدات، زوّد الوزن','You hit all reps, add weight')+'</b> '+L('(2.5 كجم في الرجل، و1–2 كجم في الباقي).','(+2.5 kg legs, +1–2 kg upper body).'):'➡️ '+L('خليك على نفس الوزن وحاول تزوّد عدة أو اتنين.','Keep the weight and aim for 1–2 more reps.')}</div>`;
-}
-function openEx(sp,d,i){
- const p=U(),id=curEx(sp,d,i),sr=scheme(id,SPL[sp].days[d].ex[i][1]),k=slotKey(sp,d,i);
- const sets=parseInt(sr)||3,T=(p.hist[id]||[]).find(s=>s.d==today())||{sets:[]};
- let rows='';for(let s=0;s<sets;s++){const r=T.sets[s]||{};rows+=`<div class="set"><span>${L('جولة','Set')} ${s+1}</span><input inputmode="decimal" placeholder="${L('الوزن كجم','Weight kg')}" value="${esc(r.w||'')}" onchange="logSet('${id}',${s},'w',this.value)"><input inputmode="numeric" placeholder="${L('العدات','Reps')}" value="${esc(r.r||'')}" onchange="logSet('${id}',${s},'r',this.value)"></div>`}
- openSheet(`<div class="dt"><div class="anim">${pics(id)}<span class="lbl">${L('بداية ↔ نهاية الحركة','start ↔ end')}</span></div>
-  <h2>${exN(id)}</h2>${DB.lang=='ar'?`<div class="en" style="color:var(--mut);direction:ltr;text-align:right">${EX[id].en}</div>`:''}
-  <div class="chips"><span class="chip" style="color:var(--acc2)">${sr}</span>${exM(id).map(m=>`<span class="chip">${m}</span>`).join('')}</div>
-  <div class="vids"><a class="vbtn" href="${yt(EX[id].en+' proper form tutorial')}" target="_blank" rel="noopener">▶ ${L('فيديو شرح','Video tutorial')}</a><a class="vbtn alt" href="${yt('طريقة أداء تمرين '+EX[id].n+' '+EX[id].en)}" target="_blank" rel="noopener">▶ ${L('شرح بالعربي','Arabic video')}</a></div>
-  <div class="sec"><h3>📝 ${L('سجّل أوزانك النهارده','Log today’s sets')}</h3>${advice(id,sr)}<div class="log">${rows}</div></div>
-  <div class="sec"><h3>✅ ${L('طريقة الأداء','How to do it')}</h3><ol>${exS(id).map(a=>`<li>${esc(a)}</li>`).join('')}</ol></div>
-  <div class="sec"><h3>❌ ${L('أخطاء شائعة','Common mistakes')}</h3><ul>${exX(id).map(a=>`<li>${a}</li>`).join('')}</ul></div>
-  <div class="sec"><h3>💡 ${L('نصيحة','Tip')}</h3><div style="line-height:1.8;font-size:14.5px">${exT(id)}</div></div>
-  <button class="btn" onclick="markDone('${k}')">${p.done[today()+'|'+k]?'✓ '+L('خلصته','Done'):L('خلصت التمرين ✓','Mark as done ✓')}</button>
-  <button class="btn ghost" onclick="openSwap('${sp}','${d}',${i})">🔁 ${L('بدّل بتمرين تاني','Swap exercise')}</button></div>`);
-}
-function logSet(id,s,f,v){const p=U();p.hist[id]=p.hist[id]||[];let T=p.hist[id].find(x=>x.d==today());if(!T){T={d:today(),sets:[]};p.hist[id].push(T)}T.sets[s]=T.sets[s]||{};T.sets[s][f]=v;if(p.hist[id].length>80)p.hist[id].shift();save()}
-function markDone(k){const p=U(),kk=today()+'|'+k;p.done[kk]=!p.done[kk];for(const key of Object.keys(p.done))if(!key.startsWith(today()))delete p.done[key];save();closeSheet();render()}
-function openSwap(sp,d,i){
- const cur=curEx(sp,d,i),g=EX[cur].g,orig=SPL[sp].days[d].ex[i][0],alts=Object.keys(EX).filter(k=>EX[k].g==g);
- openSheet(`<div class="dt"><h2>${L('بدّل التمرين','Swap exercise')}</h2><div class="mut">${L('بدائل لنفس العضلة','Alternatives for the same muscle')}: ${L(G[g],GE[g])}</div>
- ${alts.map(a=>`<div class="alt-item ${a==cur?'cur':''}" onclick="doSwap('${sp}','${d}',${i},'${a}')"><div class="thumb">${pics(a)}</div><div class="meta"><div class="nm">${exN(a)}${a==orig?` <span class="mut">(${L('الأصلي','original')})</span>`:''}</div>${DB.lang=='ar'?`<div class="en mut" style="direction:ltr;text-align:right">${EX[a].en}</div>`:''}</div>${a==cur?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`);
-}
-function doSwap(sp,d,i,a){const p=U(),k=slotKey(sp,d,i);if(a==SPL[sp].days[d].ex[i][0])delete p.swaps[k];else p.swaps[k]=a;save();closeSheet();render()}
-
 // ---------- الأكل ----------
 const MEALS={3:[[['فطار','Breakfast'],.3,'b'],[['غدا','Lunch'],.4,'l'],[['عشا','Dinner'],.3,'l']],4:[[['فطار','Breakfast'],.25,'b'],[['غدا','Lunch'],.35,'l'],[['سناك','Snack'],.15,'s'],[['عشا','Dinner'],.25,'l']],5:[[['فطار','Breakfast'],.2,'b'],[['سناك الصبح','Morning snack'],.12,'s'],[['غدا','Lunch'],.3,'l'],[['سناك بعد التمرين','Post-workout snack'],.13,'s'],[['عشا','Dinner'],.25,'l']]};
 const OPT={b:{p:['egg','gyog','cott','foul','egg'],c:['oats','toast','bread','oats','banana'],v:[null],f:['pb','almond','avoc','feta']},
@@ -635,7 +734,7 @@ function foodHTML(){
  let h=`<div class="page"><div class="dnav"><button onclick="shiftD(-1)">${DB.lang=='en'?'‹':'›'}</button><b>${fdate==today()?L('النهارده','Today'):esc(fdate)}</b><button onclick="shiftD(1)" ${fdate==today()?'disabled':''}>${DB.lang=='en'?'›':'‹'}</button></div>
  <div class="kc"><div class="kbig">${Math.abs(rem)}</div><div class="mut">${rem>=0?L('سعرة فاضلالك','kcal left'):L('سعرة زيادة عن هدفك','kcal over target')} · ${L('الهدف','Target')} ${t.kcal}</div>
  ${bar(L('سعرات','Calories'),T.k,t.kcal,'','#ff6a2b')}${bar(L('بروتين','Protein'),T.p,t.P,g_(),'#33d17a')}${bar(L('كارب','Carbs'),T.c,t.C,g_(),'#4aa3ff')}${bar(L('دهون','Fat'),T.f,t.F,g_(),'#ffb347')}
- <div class="mut" style="margin-top:6px">💧 ${L('مية','Water')}: ${t.water} ${L('لتر في اليوم','L per day')}</div></div>
+ ${waterHTML(p,t)}</div>
  <div class="g2"><button class="btn" onclick="openAdd()">➕ ${L('ضيف أكل','Add food')}</button><button class="btn scan" onclick="openScan()">📷 ${L('افحص أكل','Scan food')}</button></div>
  <div class="sec"><h3>🧾 ${L('اللي أكلته','What I ate')}</h3>${Lg.length?Lg.map((x,i)=>`<div class="fi"><div><b>${esc(DB.lang=='en'?x.nE||x.n:x.n)}</b><div class="mut">${x.g} ${g_()} · ${L('ب','P')} ${x.p} · ${L('ك','C')} ${x.c} · ${L('د','F')} ${x.f}</div></div><div class="fk">${x.k}<button onclick="delFood(${i})">✕</button></div></div>`).join(''):`<div class="mut">${L('لسه مسجلتش أكل. اضغط "ضيف أكل" أو "افحص أكل"، أو سجّل وجبة من الخطة المقترحة تحت.','Nothing logged yet. Tap "Add food" or "Scan food", or log a meal from the suggested plan below.')}</div>`}</div>
  <div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">🍽 ${L('خطة أكل مقترحة ليك','Suggested meal plan')} <button class="mini" onclick="U().seed=(U().seed||0)+1;save();render()">🔄 ${L('غيّر','Shuffle')}</button></h3>
@@ -643,12 +742,16 @@ function foodHTML(){
  planDay(p).forEach((m,mi)=>{const s=tot(m.its);h+=`<div class="meal"><div class="mh"><b>${m.nm}</b><span class="mut">${s.k} ${L('سعرة','kcal')} · ${Math.round(s.p)} ${L('ب','P')}</span></div>${m.its.map(x=>`<div class="mi">• ${esc(fN(x))} <span class="mut">${x.g} ${g_()}</span></div>`).join('')}<button class="mini" onclick="addMeal(${mi})">✔ ${L('أكلتها، سجّلها','I ate it, log it')}</button></div>`});
  return h+`<div class="mut" style="font-size:12px;margin-top:6px">${L('القيم تقريبية وممكن تختلف حسب الصنف وطريقة الطبخ.','Values are approximate and vary by brand and cooking.')}</div></div></div>`;
 }
+function waterHTML(p,t){const n=p.water[fdate]||0,goal=Math.round(t.water*4);
+ return `<div class="wat"><div class="mbt"><span>💧 ${L('مية','Water')}</span><span><b>${(n/4).toFixed(2).replace(/\.?0+$/,'')}</b> / ${t.water} ${L('لتر','L')}</span></div>
+ <div class="cups">${[...Array(goal).keys()].map(i=>`<i class="${i<n?'on':''}" onclick="setWater(${i<n?i:i+1})"></i>`).join('')}</div><div class="mut" style="font-size:12px">${L('كل كوباية = 250 مل. دوس عشان تسجّل.','Each glass = 250 ml. Tap to log.')}</div></div>`}
+function setWater(n){U().water[fdate]=n;const ks=Object.keys(U().water).sort();while(ks.length>60)delete U().water[ks.shift()];save();render()}
 function shiftD(n){const d=pdate(fdate);d.setDate(d.getDate()+n);if(dstr(d)<=today())fdate=dstr(d);render()}
-function pushFood(x){const p=U();(p.food[fdate]=p.food[fdate]||[]).push(x);const ks=Object.keys(p.food).sort();while(ks.length>120)delete p.food[ks.shift()];save()}
+function pushFood(x){const p=U();if(x.id&&x.id!='scan'){p.recent=[x.id,...(p.recent||[]).filter(i=>i!=x.id)].slice(0,8)}(p.food[fdate]=p.food[fdate]||[]).push(x);const ks=Object.keys(p.food).sort();while(ks.length>120)delete p.food[ks.shift()];save()}
 function addMeal(mi){planDay(U())[mi].its.forEach(pushFood);render()}
 function delFood(i){U().food[fdate].splice(i,1);save();render()}
 function allFoods(){return [...U().custom,...Object.values(FD)]}
-function openAdd(){openSheet(`<div class="dt"><h2>${L('ضيف أكل','Add food')}</h2><input id="fs" class="inp" placeholder="🔍 ${L('دوّر: فراخ، رز، بيض...','Search: chicken, rice, egg...')}" oninput="fl()" autocomplete="off"><div id="fr"></div>
+function openAdd(){openSheet(`<div class="dt"><h2>${L('ضيف أكل','Add food')}</h2><input id="fs" class="inp" placeholder="🔍 ${L('دوّر: فراخ، رز، بيض...','Search: chicken, rice, egg...')}" oninput="fl()" autocomplete="off">${(U().recent||[]).length?`<div class="mut" style="margin-top:10px">${L('أكلت مؤخراً','Recent')}</div><div class="qs">${U().recent.map(id=>allFoods().find(f=>f.id==id)).filter(Boolean).map(f=>`<button class="mini" onclick="pickFood('${f.id}')">${esc(fN(f))}</button>`).join('')}</div>`:''}<div id="fr"></div>
  <details class="sec"><summary><b>${L('أكلة مش موجودة؟ ضيفها','Not listed? Add it')}</b></summary><div class="mut">${L('القيم لكل 100 جم (تلاقيها على ظهر العلبة) أو استخدم "افحص أكل".','Values per 100 g (from the label) or use "Scan food".')}</div>
  <input id="cn" class="inp" placeholder="${L('اسم الأكلة','Food name')}"><div class="g4"><input id="ck" class="inp" inputmode="decimal" placeholder="${L('سعرات','kcal')}"><input id="cp" class="inp" inputmode="decimal" placeholder="${L('بروتين','Protein')}"><input id="cc" class="inp" inputmode="decimal" placeholder="${L('كارب','Carbs')}"><input id="cf" class="inp" inputmode="decimal" placeholder="${L('دهون','Fat')}"></div>
  <button class="btn ghost" onclick="addCustom()">${L('احفظ الأكلة','Save food')}</button></details></div>`);fl()}
@@ -806,11 +909,28 @@ function progHTML(){
   <div class="stats" style="margin-top:10px"><div><b>${first.w}</b><span>${L('البداية','Start')}</span></div><div><b>${last.w}</b><span>${L('دلوقتي','Now')}</span></div><div><b style="color:${ch<0?'var(--ok)':ch>0?'var(--acc2)':'inherit'}">${ch>0?'+':''}${ch}</b><span>${L('الفرق','Change')}</span></div><div><b>${a1&&a0?((a1-a0)>0?'+':'')+(a1-a0).toFixed(2):'—'}</b><span>${L('آخر أسبوع','Last week')}</span></div></div>
   <div class="fig"><svg id="wc"></svg></div>
   <div class="mut" style="font-size:12.5px;line-height:1.7">${L('وزن نفسك الصبح على الريق مرتين أو تلاتة في الأسبوع. بعد أسبوعين من التسجيل، البرنامج بيظبط سعراتك لوحده كل أسبوع.','Weigh in the morning before eating, 2–3× a week. After two weeks the app adjusts your calories automatically every week.')}</div></div>
- <div class="sec"><h3>🏋️ ${L('التمرين','Training')}</h3><div class="stats"><div><b>${wd.size}</b><span>${L('تمرينة في آخر 30 يوم','workouts in 30 days')}</span></div><div><b>${cycle().w}</b><span>${L('رقم الأسبوع','Week no.')}</span></div></div>
+ ${calHTML(p)}
+ <div class="sec"><h3>🏋️ ${L('التمرين','Training')}</h3><div class="stats"><div><b>${p.sessions.filter(s=>ddiff(s.d,today())<30).length||wd.size}</b><span>${L('تمرينة في آخر 30 يوم','workouts in 30 days')}</span></div><div><b>${cycle().w}</b><span>${L('رقم الأسبوع','Week no.')}</span></div></div>
   ${best.length?`<div class="mut" style="margin:10px 0 4px">${L('أتقل أوزان شلتها:','Heaviest lifts:')}</div>${best.map(([id,w])=>`<div class="fi"><span>${exN(id)}</span><b>${w} ${L('كجم','kg')}</b></div>`).join('')}`:`<div class="mut" style="margin-top:8px">${L('سجّل أوزانك جوه التمارين، وهتلاقي أرقامك القياسية هنا.','Log your sets and your records will show here.')}</div>`}</div>
  <button class="btn ghost" onclick="DB.tab='setup';render()">✏️ ${L('عدّل بياناتي أو هدفي','Edit my details or goal')}</button></div>`;
  return h;
 }
+let calM=null;
+function calHTML(p){
+ const n=new Date();if(!calM)calM=[n.getFullYear(),n.getMonth()];const [y,m]=calM,first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();
+ const S=new Set(p.sessions.map(s=>s.d)),ML=DB.lang=='en'?['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']:['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ let c='';for(let i=0;i<first;i++)c+='<i></i>';
+ for(let d=1;d<=days;d++){const ds=y+'-'+String(m+1).padStart(2,'0')+'-'+String(d).padStart(2,'0'),dn=S.has(ds),pl=p.sched.includes(new Date(y,m,d).getDay());
+  c+=`<i class="${dn?'dn':''} ${pl&&!dn&&ds<today()?'miss':''} ${pl&&ds>=today()?'pl':''} ${ds==today()?'td':''}" onclick="calDay('${ds}')">${d}</i>`}
+ const cnt=p.sessions.filter(s=>s.d.startsWith(y+'-'+String(m+1).padStart(2,'0'))).length;
+ return `<div class="sec"><h3 style="display:flex;justify-content:space-between;align-items:center">📅 ${L('سجل التمرين','Workout log')}<span class="calnav"><button onclick="calMv(-1)">${DB.lang=='en'?'‹':'›'}</button><b>${ML[m]} ${y}</b><button onclick="calMv(1)">${DB.lang=='en'?'›':'‹'}</button></span></h3>
+ <div class="cal">${WD.map(w=>`<b>${pick2(w).slice(0,DB.lang=='en'?2:1)}</b>`).join('')}${c}</div>
+ <div class="mut" style="margin-top:8px">🟧 ${L('اتمرنت','Trained')} · ⬜ ${L('يوم تمرين','Planned')} · 🔴 ${L('فاتك','Missed')} — ${cnt} ${L('تمرينة الشهر ده','workouts this month')}</div></div>`;
+}
+function calMv(n){let [y,m]=calM;m+=n;if(m<0){m=11;y--}if(m>11){m=0;y++}calM=[y,m];render()}
+function calDay(ds){const p=U(),S=p.sessions.filter(s=>s.d==ds);
+ openSheet(`<div class="dt"><h2>📅 ${dateLbl(ds)}</h2>${S.length?S.map(s=>`<div class="sec"><h3>${SPL[s.sp]?dT(SPL[s.sp].days[s.day]||{t:s.day,tE:s.day}):''}</h3><div class="mut">${s.dur?s.dur+' '+L('دقيقة','min')+' · ':''}${Math.round(s.vol||0).toLocaleString()} ${L('كجم حجم','kg volume')}</div>${s.ex.map(id=>{const T=(p.hist[id]||[]).find(x=>x.d==ds);return `<div class="fi"><span>${EX[id]?exN(id):id}</span><span class="mut ltr">${T?T.sets.filter(x=>x&&x.w).map(x=>`${esc(x.w)}×${esc(x.r||'?')}`).join(' · '):''}</span></div>`}).join('')}</div>`).join(''):`<div class="mut" style="margin:10px 0">${L('مفيش تمرين متسجل في اليوم ده.','No workout logged on this day.')}</div>`}
+ ${ds<=today()?`<button class="btn" onclick="tdate='${ds}';DB.tab='train';closeSheet();render();scrollTo(0,0)">✏️ ${S.length?L('عدّل التمرين ده','Edit this workout'):L('سجّل تمرين لليوم ده','Log a workout for this day')}</button>`:''}</div>`)}
 let chRO;
 function drawChart(){const s=document.getElementById('wc');if(!s)return;const W=U().wlog.slice(-60);
  const draw=()=>{const w=s.clientWidth,h=s.clientHeight;if(W.length<2){s.innerHTML=`<text x="${w/2}" y="${h/2}" text-anchor="middle" fill="#9aa3af" font-size="13">${L('سجّل وزنك أكتر من مرة عشان يظهرلك الرسم','Log your weight more than once to see the chart')}</text>`;return}
